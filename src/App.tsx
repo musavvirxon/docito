@@ -1,4 +1,5 @@
 import SubscriptionGate from "@/components/subscription/SubscriptionGate";
+import RequireBookingAccount from "@/components/booking/RequireBookingAccount";
 import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, useParams, Outlet, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
@@ -240,8 +241,8 @@ export default function App() {
                     <Route path="find-practices" element={<FindPractices />} />
                     <Route path="specialties" element={<BrowseSpecialties />} />
                     <Route path="category/:category" element={<CategorySearch />} />
-                    <Route path="book/:doctorId" element={<AppointmentBooking />} />
-                    <Route path="book-appointment/:doctorId" element={<AppointmentBooking />} />
+                    <Route path="book/:doctorId" element={<RequireBookingAccount><AppointmentBooking /></RequireBookingAccount>} />
+                    <Route path="book-appointment/:doctorId" element={<RequireBookingAccount><AppointmentBooking /></RequireBookingAccount>} />
                     <Route
                       path="booking-confirmation/:appointmentId"
                       element={<BookingConfirmation />}

@@ -1,5 +1,12 @@
 # Clinic admin i18n
 
+# Public browsing and booking security review
+
+- [x] Summarize the completed security scan without changing unrelated findings
+- [x] Review public search and profile data boundaries
+- [x] Require an account for direct booking links and verify signed-out browsing
+- [x] Run booking access regression tests and verify server-side anonymous rejection
+
 - [x] Correct clinic admin translation namespace mismatches
 - [x] Translate remaining main dashboard interface literals
 - [x] Translate directly rendered clinic admin child sections
