@@ -227,6 +227,9 @@ export const SEOHead = ({
     return buildLanguageHref(baseUrl, currentLang, pathWithoutLanguage, location.search);
   }, [baseUrl, canonicalPath, canonicalUrl, currentLang, location.search, pathWithoutLanguage]);
 
+  // Share URLs identify the visited page, not an SEO canonical override.
+  const resolvedPageUrl = toAbsoluteUrl(baseUrl, location.pathname);
+
   const resolvedImageUrl = useMemo(() => toAbsoluteUrl(baseUrl, image), [baseUrl, image]);
   const resolvedKeywords = useMemo(() => normalizeKeywords(keywords), [keywords]);
 
@@ -315,11 +318,11 @@ export const SEOHead = ({
       <meta property="og:type" content={type} />
       {title ? <meta property="og:title" content={title} /> : null}
       {description ? <meta property="og:description" content={description} /> : null}
-      {resolvedCanonicalUrl ? <meta property="og:url" content={resolvedCanonicalUrl} /> : null}
+      {resolvedPageUrl ? <meta property="og:url" content={resolvedPageUrl} /> : null}
       {resolvedImageUrl ? <meta property="og:image" content={resolvedImageUrl} /> : null}
       {title ? <meta property="og:image:alt" content={title} /> : null}
       <meta name="twitter:card" content="summary_large_image" />
-      {resolvedCanonicalUrl ? <meta name="twitter:url" content={resolvedCanonicalUrl} /> : null}
+      {resolvedPageUrl ? <meta name="twitter:url" content={resolvedPageUrl} /> : null}
       {title ? <meta name="twitter:title" content={title} /> : null}
       {description ? <meta name="twitter:description" content={description} /> : null}
       {resolvedImageUrl ? <meta name="twitter:image" content={resolvedImageUrl} /> : null}

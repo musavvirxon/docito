@@ -57,11 +57,8 @@ export default function About() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
       <SEOHead
-        title={t('about:seo.title', 'About Docito — Connected Healthcare Platform')}
-        description={t(
-          'about:seo.description',
-          'Learn about Docito: our mission, values and the secure technology connecting patients, doctors, clinics, labs and pharmacies in one platform.'
-        )}
+        title={t('about:hero.title')}
+        description={t('about:hero.subtitle')}
         canonicalPath="/about"
         type="website"
       />

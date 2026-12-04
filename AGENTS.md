@@ -19,3 +19,7 @@
 
 - Doctor profile routes remain public; both booking route aliases use RequireBookingAccount, while booking services independently validate the user, so direct links cannot bypass sign-in.
 - Public doctor RPCs return allowlisted display fields and honor public profile visibility; exact slug matching prevents wildcard enumeration, and search/directory functions exclude private profiles to keep RLS-bypassing reads narrowly scoped.
+
+# Public metadata
+
+- Public pages use SEOHead for route-aware social URLs; the static head omits og:url so shared fallbacks cannot misidentify non-home pages.

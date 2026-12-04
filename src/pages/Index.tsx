@@ -69,10 +69,10 @@ const Index = () => {
         "@type": "WebPage",
         "@id": "https://docito.app/#webpage",
         url: "https://docito.app/",
-        name: t("home:seo.title", "Docito® — Unified Healthcare Management & Booking Platform"),
+        name: t("home:seo.title", "Docito — Clinic Management & Online Doctor Booking"),
         description: t(
           "home:seo.description",
-          "Book doctors, clinics, labs and pharmacies in one place. Docito unifies scheduling, records, prescriptions and payments for connected care."
+          "Manage clinic appointments, patient records, prescriptions and billing with Docito. Find doctors, explore specialties and book appointments online."
         ),
         isPartOf: { "@id": "https://docito.app/#website" },
         about: { "@id": "https://docito.app/#organization" },
@@ -87,10 +87,10 @@ const Index = () => {
   return (
     <ThemeProvider>
       <SEOHead
-        title={t("home:seo.title", "Docito® — Unified Healthcare Management & Booking Platform")}
+        title={t("home:seo.title", "Docito — Clinic Management & Online Doctor Booking")}
         description={t(
           "home:seo.description",
-          "Book doctors, clinics, labs and pharmacies in one place. Docito unifies scheduling, records, prescriptions and payments for connected care."
+          "Manage clinic appointments, patient records, prescriptions and billing with Docito. Find doctors, explore specialties and book appointments online."
         )}
         keywords={t(
           "home:seo.keywords",

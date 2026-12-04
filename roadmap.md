@@ -33,3 +33,9 @@
 - [x] Validate invalid recovery-link rejection and confirm all four hosted sign-in providers are enabled
 - [x] Run password-rule tests and check public sign-in/recovery screens in English, Russian, and Uzbek
 - [ ] Verify identity linking, redirect allowlist, and authenticated password/recovery flow — external Supabase does not provide a test session or management access
+
+# Approved SEO fixes
+
+- [x] Improve English homepage search snippet using visible clinic and booking services
+- [x] Remove shared homepage preview URL and align public landing pages with route-aware metadata
+- [x] Verify rendered metadata and record completed SEO corrections

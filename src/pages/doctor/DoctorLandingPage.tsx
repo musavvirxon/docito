@@ -2,7 +2,8 @@ import { useRef, useMemo, lazy, Suspense, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform, useInView, useMotionValue, useSpring } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet-async';
+import { SEOHead } from '@/components/SEOHead';
+import { useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -444,6 +445,7 @@ const IntegrationCard = ({
 
 export default function DoctorLandingPage() {
   const { t, i18n } = useTranslation(['doctorPage', 'common']);
+  const location = useLocation();
   const isRTL = i18n.language === 'ar';
 
   const [ready, setReady] = useState(i18n.hasLoadedNamespace("doctorPage"));
@@ -500,24 +502,17 @@ export default function DoctorLandingPage() {
 
   return (
     <div className={cn("min-h-screen bg-background overflow-hidden", isRTL && "rtl")}>
-      <Helmet>
-        <title>Join Docito® as a Doctor — Automate Your Practice | Less Admin, More Care</title>
-        <meta name="description" content={t("doctorPage.hero.subheadline")} />
-        <link rel="canonical" href="https://docito.app/doctor" />
-        <meta property="og:title" content="Join Docito® as a Doctor — Automate Your Practice" />
-        <meta property="og:description" content={t("doctorPage.hero.subheadline")} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://docito.app/doctor" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org", "@type": "WebPage",
-            name: "Docito for Doctors",
-            description: "Healthcare practice automation platform for doctors",
-            url: "https://docito.app/doctor",
-            publisher: { "@type": "Organization", name: "Docito", url: "https://docito.app" },
-          })}
-        </script>
-      </Helmet>
+      <SEOHead
+        title="Join Docito® as a Doctor — Automate Your Practice | Less Admin, More Care"
+        description={t("doctorPage.hero.subheadline")}
+        structuredData={{
+          "@context": "https://schema.org", "@type": "WebPage",
+          name: "Docito for Doctors",
+          description: "Healthcare practice automation platform for doctors",
+          url: `https://docito.app${location.pathname}`,
+          publisher: { "@type": "Organization", name: "Docito", url: "https://docito.app" },
+        }}
+      />
 
       {/* Hero Section */}
       <section ref={heroRef} className="relative pt-24 pb-20 overflow-hidden min-h-[90vh] flex items-center">

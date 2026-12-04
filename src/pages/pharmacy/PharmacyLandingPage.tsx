@@ -25,7 +25,7 @@ import {
   BadgeCheck,
   Heart,
 } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
+import { SEOHead } from '@/components/SEOHead';
 import ModernNavbar from '@/components/home/ModernNavbar';
 import { usePublicChrome } from '@/contexts/PublicChromeContext';
 
@@ -192,19 +192,16 @@ export default function PharmacyLandingPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Pharmacy Management Software | Digital Pharmacy Platform | Docito</title>
-        <meta name="description" content={t("pharmacyPage.hero.subheadline")} />
-        <link rel="canonical" href="https://docito.app/pharmacy" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org', '@type': 'SoftwareApplication',
-            name: 'Docito for Pharmacies', applicationCategory: 'HealthApplication', operatingSystem: 'Web',
-            description: t("pharmacyPage.hero.subheadline"),
-            offers: { '@type': 'Offer', category: 'Subscription' },
-          })}
-        </script>
-      </Helmet>
+      <SEOHead
+        title="Pharmacy Management Software | Digital Pharmacy Platform | Docito"
+        description={t("pharmacyPage.hero.subheadline")}
+        structuredData={{
+          '@context': 'https://schema.org', '@type': 'SoftwareApplication',
+          name: 'Docito for Pharmacies', applicationCategory: 'HealthApplication', operatingSystem: 'Web',
+          description: t("pharmacyPage.hero.subheadline"),
+          offers: { '@type': 'Offer', category: 'Subscription' },
+        }}
+      />
 
       <div className="min-h-screen bg-background overflow-x-hidden">
         <ModernNavbar />

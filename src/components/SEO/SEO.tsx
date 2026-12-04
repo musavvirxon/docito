@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
 
 type SEOProps = {
   title: string;
@@ -21,6 +22,8 @@ export default function SEO({
   noindex,
   jsonLd,
 }: SEOProps) {
+  const location = useLocation();
+  const pageUrl = `${siteUrl}${location.pathname}`;
   const fullTitle = `${title} | ${siteName}`;
   const img = image
     ? (/^https?:\/\//i.test(image) ? image : `${siteUrl}${image.startsWith("/") ? "" : "/"}${image}`)
@@ -39,8 +42,8 @@ export default function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
-      {canonical ? <meta property="og:url" content={canonical} /> : null}
-      {canonical ? <meta name="twitter:url" content={canonical} /> : null}
+      <meta property="og:url" content={pageUrl} />
+      <meta name="twitter:url" content={pageUrl} />
       <meta property="og:image" content={img} />
 
       {/* Twitter */}

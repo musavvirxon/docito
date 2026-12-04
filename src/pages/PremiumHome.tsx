@@ -62,10 +62,10 @@ export default function PremiumHome() {
   return (
     <ThemeProvider>
       <SEOHead
-        title={t("home:seo.title", "Docito — Less Admin, More Care for Clinics & Patients")}
+        title={t("home:seo.title", "Docito — Clinic Management & Online Doctor Booking")}
         description={t(
           "home:seo.description",
-          "Docito runs your clinic end to end: online booking, records, prescriptions and payments in one place. Patients find and book trusted doctors in seconds.",
+          "Manage clinic appointments, patient records, prescriptions and billing with Docito. Find doctors, explore specialties and book appointments online.",
         )}
         keywords={t(
           "home:seo.keywords",

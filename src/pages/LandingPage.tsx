@@ -1,6 +1,6 @@
 // src/pages/LandingPage.tsx
 import { useState, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { SEOHead } from "@/components/SEOHead";
 import RoleSelector from "@/components/landing/RoleSelector";
 import DoctorLanding from "@/components/landing/DoctorLanding";
 import ClinicLanding from "@/components/landing/ClinicLanding";
@@ -46,11 +46,7 @@ export default function LandingPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Docito® — {heroTitle}</title>
-        <meta name="description" content={heroSubtitle} />
-        <link rel="canonical" href="https://docito.app/landing" />
-      </Helmet>
+      <SEOHead title={`Docito® — ${heroTitle}`} description={heroSubtitle} />
 
       {role === null && <RoleSelector onSelect={setRole} />}
       {role === "doctor" && (

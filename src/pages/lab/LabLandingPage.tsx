@@ -1,5 +1,5 @@
 // src/pages/lab/LabLandingPage.tsx
-import { useMemo, useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -11,7 +11,7 @@ import {
   Microscope, TestTube, Activity, Calendar, DollarSign, Truck, Bell,
   FileCheck, Database, Globe, ChevronRight,
 } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import { SEOHead } from "@/components/SEOHead";
 import ModernNavbar from "@/components/home/ModernNavbar";
 import { usePublicChrome } from "@/contexts/PublicChromeContext";
 
@@ -64,10 +64,6 @@ export default function LabLandingPage() {
     return () => { cancelled = true; };
   }, [i18n, i18n.language]);
 
-  const canonical = useMemo(() => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://docito.app";
-    return `${origin}/lab`;
-  }, []);
 
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 200]);
@@ -104,11 +100,7 @@ export default function LabLandingPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t("seo.title")}</title>
-        <meta name="description" content={t("seo.description")} />
-        <link rel="canonical" href={canonical} />
-      </Helmet>
+      <SEOHead title={t("seo.title")} description={t("seo.description")} />
 
       <div className="min-h-screen bg-background overflow-x-hidden">
         <ModernNavbar />
