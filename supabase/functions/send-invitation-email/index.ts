@@ -94,6 +94,30 @@
      if (!toEmail) {
        return errorResponse("Invalid email address", 400);
      }
+
+    // Bind outbound invitation email to an actual pending invitation created by this user
+    const { serviceClient } = context;
+    const [{ data: practiceInvite }, { data: staffInvite }] = await Promise.all([
+      serviceClient
+        .from("practice_invitations")
+        .select("id")
+        .eq("invited_by", user.id)
+        .ilike("email", toEmail)
+        .in("status", ["pending", "awaitingSignup"])
+        .limit(1)
+        .maybeSingle(),
+      serviceClient
+        .from("staff_invitations")
+        .select("id")
+        .eq("invited_by", user.id)
+        .ilike("email", toEmail)
+        .in("status", ["pending", "awaiting_signup"])
+        .limit(1)
+        .maybeSingle(),
+    ]);
+    if (!practiceInvite && !staffInvite) {
+      return errorResponse("No matching pending invitation found for this recipient", 403);
+    }
      
      // Validate and sanitize URL
      const inviteUrl = validateUrl(body.inviteUrl);
@@ -109,6 +133,10 @@
          '127.0.0.1',
          'lovable.app',
          'docito.lovable.app',
+        'docito.app',
+        'www.docito.app',
+        'docito.live',
+        'www.docito.live',
        ];
        
        const isAllowedHost = allowedHosts.some(host => 
@@ -171,7 +199,7 @@
        return errorResponse("Failed to send email", 500);
      }
      
-     console.log(`Invitation email sent: to=${toEmail}, clinic=${body.clinicName}, by=${user?.id}, ip=${ip}`);
+    console.log(`Invitation email sent: clinic=${safeClinicName}, by=${user?.id}`);
      
      return jsonResponse({ success: true });
    } catch (error: any) {

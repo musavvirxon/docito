@@ -12686,6 +12686,10 @@ export type Database = {
         Returns: boolean
       }
       is_my_doctor_entity: { Args: { p_entity_id: string }; Returns: boolean }
+      is_patient_to_patient_conversation: {
+        Args: { _conversation_id: string; _sender_id: string }
+        Returns: boolean
+      }
       is_practice_staff: {
         Args: { p_practice_id: string; p_user_id: string }
         Returns: boolean

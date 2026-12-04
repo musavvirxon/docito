@@ -369,6 +369,9 @@ serve(async (req) => {
         .eq("provider_payment_method_id", pmId)
         .maybeSingle();
       if (rowErr) throw rowErr;
+      if (!row) {
+        return json({ ok: false, error: "Payment method not found" }, 404);
+      }
 
       const { error: delErr } = await service
         .from("user_payment_methods")

@@ -2,6 +2,7 @@
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { assertFinanceManagementAccess } from "../_shared/finance-rbac.ts";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -119,12 +120,7 @@ function parseAmountCents(body: ReqBody): number | null {
 }
 
 async function assertAccess(userClient: any, entityType: FinanceEntityType, entityId: string) {
-  const { data, error } = await userClient.rpc("can_access_entity", {
-    p_entity_type: entityType,
-    p_entity_id: entityId,
-  });
-  if (error) throw error;
-  return Boolean(data);
+  return assertFinanceManagementAccess(userClient, entityType, entityId);
 }
 
 function deriveCategoryKind(entryType: EntryType): CategoryKind {

@@ -1,6 +1,7 @@
 // Path: supabase/functions/facility-analytics/index.ts
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { requireActiveSubscriptionOrTrial } from "../_shared/subscription-guard.ts";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -155,6 +156,15 @@ serve(async (req) => {
     auth: { persistSession: false },
     global: { headers: { "X-Client-Info": "facility-analytics" } },
   });
+
+  const userClient = createClient(env.url, env.anon, {
+    global: { headers: { Authorization: authHeader } },
+    auth: { persistSession: false },
+  });
+  const sub = await requireActiveSubscriptionOrTrial(userClient, admin, authz.userId);
+  if (!sub.allowed) {
+    return json({ ok: false, error: "Subscription required", code: sub.reason }, 402);
+  }
 
   try {
     const now = new Date();

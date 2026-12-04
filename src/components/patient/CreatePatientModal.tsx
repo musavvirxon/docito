@@ -119,12 +119,9 @@ const CreatePatientModal = ({
           email: values.email?.trim() || null,
           date_of_birth: dob,
           status: "active",
-          opening_balance_amount:
-            values.opening_balance_amount && Number(values.opening_balance_amount) !== 0
-              ? Number(values.opening_balance_amount)
-              : null,
+          opening_balance_amount: null,
           opening_balance_currency: (currency || "uzs").toLowerCase(),
-          opening_balance_date: values.opening_balance_date?.trim() || null,
+          opening_balance_date: null,
         })
         .select("id, full_name, phone, email, date_of_birth, created_at")
         .single();

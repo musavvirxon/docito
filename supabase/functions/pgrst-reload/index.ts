@@ -47,6 +47,23 @@ serve(async (req) => {
   const auth = await ensureAuthenticated(authHeader);
   if (!auth.ok) return json({ error: auth.error }, auth.error === "Unauthorized" ? 401 : 500);
 
+  // Restrict PostgREST schema reload to platform administrators only
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  if (!serviceKey || !supabaseUrl) {
+    return json({ ok: false, error: "Server configuration missing" }, 500);
+  }
+  const serviceClient = createClient(supabaseUrl, serviceKey);
+  const { data: adminRoles } = await serviceClient
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", auth.userId)
+    .in("role", ["super_admin", "admin"])
+    .limit(1);
+  if (!adminRoles || adminRoles.length === 0) {
+    return json({ ok: false, error: "Forbidden: admin role required" }, 403);
+  }
+
   // Prefer a dedicated DB URL secret (recommended):
   //   supabase secrets set SUPABASE_DB_URL="postgresql://..."
   // Fallback to DATABASE_URL if you already have it.

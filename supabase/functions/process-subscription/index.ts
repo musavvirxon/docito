@@ -62,6 +62,25 @@ serve(async (req) => {
 
       if (planError) throw planError;
 
+      // Require verified payment checkout for any paid plan; only free plans or super_admins can activate directly
+      const planPrice = Number(
+        plan?.price ?? plan?.monthly_price ?? plan?.amount ?? plan?.price_cents ?? 0
+      );
+      if (planPrice > 0) {
+        const { data: superRole } = await supabaseClient
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', user.id)
+          .eq('role', 'super_admin')
+          .maybeSingle();
+        if (!superRole) {
+          return new Response(
+            JSON.stringify({ error: 'Paid subscriptions require verified payment checkout.' }),
+            { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+      }
+
       // Calculate period
       const now = new Date();
       const periodEnd = new Date(now);

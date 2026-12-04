@@ -91,25 +91,10 @@ function isLikelyDentistSpecialty(s?: string | null): boolean {
   return keywords.some((k) => v.includes(k));
 }
 
+import { safeFetchImageBytes } from "../_shared/safe-image-fetch.ts";
+
 async function fetchImageBytes(url: string, maxBytes = 2_000_000): Promise<{ bytes: Uint8Array; type: "png" | "jpg" | null }> {
-  try {
-    const res = await fetch(url, { redirect: "follow" });
-    if (!res.ok) return { bytes: new Uint8Array(0), type: null };
-
-    const contentType = (res.headers.get("content-type") || "").toLowerCase();
-    const ab = await res.arrayBuffer();
-    if (ab.byteLength > maxBytes) return { bytes: new Uint8Array(0), type: null };
-
-    const bytes = new Uint8Array(ab);
-    const urlLower = url.toLowerCase();
-
-    const isPng = contentType.includes("png") || urlLower.endsWith(".png");
-    const isJpg = contentType.includes("jpeg") || contentType.includes("jpg") || urlLower.endsWith(".jpg") || urlLower.endsWith(".jpeg");
-
-    return { bytes, type: isPng ? "png" : isJpg ? "jpg" : null };
-  } catch {
-    return { bytes: new Uint8Array(0), type: null };
-  }
+  return safeFetchImageBytes(url, maxBytes);
 }
 
 function normalizeLocale(raw?: string | null): Locale {
@@ -904,32 +889,52 @@ async function canUserAccessTreatmentPlan(context: any, plan: any): Promise<bool
   const providerId = asString(plan?.doctor_id) || asString(plan?.dentist_id);
   const patientId = asString(plan?.patient_id);
 
-  // Admin roles can access
-  const adminRoles = new Set([
-    "admin",
-    "super_admin",
-    "clinic_admin",
-    "lab_admin",
-    "imaging_admin",
-    "pharmacy_admin",
-    "staff",
-  ]);
-  if (roles.some((r) => adminRoles.has(r))) return true;
+  // Only platform super admins / admins have global access
+  if (roles.includes("super_admin") || roles.includes("admin")) return true;
 
   // Patient can access own
   if (patientId && userId === patientId) return true;
 
   // Doctor can access own plans
+  let planPracticeId = asString(plan?.practice_id);
   if (providerId && roles.includes("doctor")) {
     try {
       const { data: docRow } = await context.serviceClient
         .from("doctors")
-        .select("id, user_id")
+        .select("id, user_id, practice_id")
         .eq("id", providerId)
         .maybeSingle();
 
       const doctorUserId = asString((docRow as any)?.user_id);
       if (doctorUserId && doctorUserId === userId) return true;
+      if (!planPracticeId && (docRow as any)?.practice_id) {
+        planPracticeId = asString((docRow as any).practice_id);
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  // Practice admin or active staff with medical-records permission for the plan's practice
+  if (planPracticeId && userId) {
+    try {
+      const { data: practice } = await context.serviceClient
+        .from("practices")
+        .select("id")
+        .eq("id", planPracticeId)
+        .eq("admin_id", userId)
+        .maybeSingle();
+      if (practice) return true;
+
+      const { data: staff } = await context.serviceClient
+        .from("clinic_staff")
+        .select("id")
+        .eq("practice_id", planPracticeId)
+        .eq("user_id", userId)
+        .eq("status", "active")
+        .eq("can_view_medical_records", true)
+        .maybeSingle();
+      if (staff) return true;
     } catch {
       // ignore
     }

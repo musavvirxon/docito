@@ -1,6 +1,7 @@
 // Path: supabase/functions/billing-checkout/index.ts
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { validateAllowedReturnUrl } from "../_shared/safe-origin.ts";
 import Stripe from "https://esm.sh/stripe@14.25.0?target=deno";
 
 const corsHeaders: Record<string, string> = {
@@ -39,9 +40,8 @@ async function requireEnv() {
 }
 
 function safeUrl(u: unknown) {
-  const s = String(u ?? "").trim();
-  if (!s.startsWith("http://") && !s.startsWith("https://")) return "";
-  return s;
+  if (typeof u !== "string" || !u.trim()) return "";
+  return validateAllowedReturnUrl(u, "/dashboard");
 }
 
 serve(async (req) => {

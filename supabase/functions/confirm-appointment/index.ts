@@ -159,13 +159,14 @@ serve(async (req) => {
     }
     if (!hold) return json({ ok: false, error: "Booking hold not found", code: "HOLD_NOT_FOUND" }, 404);
 
+    // Verify ownership BEFORE mutating or deleting the hold
+    if (!hold.patient_id || hold.patient_id !== user.id) {
+      return json({ ok: false, error: "Forbidden" }, 403);
+    }
+
     if (hold.status !== "pending") {
       await service.from("appointment_holds").delete().eq("id", hold.id);
       return json({ ok: false, error: "Booking hold is no longer valid", code: "HOLD_INVALID" }, 409);
-    }
-
-    if (!hold.patient_id || hold.patient_id !== user.id) {
-      return json({ ok: false, error: "Forbidden" }, 403);
     }
 
     const expiresAt = new Date(hold.expires_at);
@@ -180,6 +181,25 @@ serve(async (req) => {
     const appointmentDate = isoDate(startAt);
     const startTime = hhmmss(startAt);
     const endTime = hhmmss(endAt);
+
+    // Validate that the requested slot is actually within the doctor's available schedule & not blocked
+    if (Number.isNaN(startAt.getTime()) || Number.isNaN(endAt.getTime()) || endAt <= startAt) {
+      await service.from("appointment_holds").delete().eq("id", hold.id);
+      return json({ ok: false, error: "Invalid appointment time range", code: "INVALID_TIME" }, 400);
+    }
+    const { data: slotCheck, error: slotCheckErr } = await service.rpc("validate_appointment_slot", {
+      doctor_id: hold.doctor_id,
+      appointment_date: appointmentDate,
+      start_time: startTime,
+      end_time: endTime,
+    });
+    if (!slotCheckErr && slotCheck && (slotCheck as any).available === false) {
+      await service.from("appointment_holds").delete().eq("id", hold.id);
+      return json(
+        { ok: false, error: (slotCheck as any).message || "Doctor is not available at this time", code: "SLOT_UNAVAILABLE" },
+        409,
+      );
+    }
 
     // Conflict check: existing appointments
     const { data: existingAppointments, error: conflictErr } = await service

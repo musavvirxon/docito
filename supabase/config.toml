@@ -32,3 +32,6 @@ verify_jwt = false
 
 [functions.referral-generate-pdf]
 verify_jwt = false
+
+[functions.showcase-signed-url]
+verify_jwt = false

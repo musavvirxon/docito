@@ -68,6 +68,15 @@ serve(async (req) => {
   const notes = safeText((body as any)?.notes);
   const isManual = Boolean((body as any)?.isManual);
 
+  // Verify the caller actually has access to the requested entity
+  const { data: hasEntityAccess, error: accessErr } = await secured.context.userClient.rpc(
+    "can_access_entity",
+    { p_entity_type: entityType === "practice" ? "clinic" : entityType === "imaging_center" ? "imaging" : entityType, p_entity_id: entityId },
+  );
+  if (accessErr || !hasEntityAccess) {
+    return errorResponse("Forbidden: not a member of this entity", 403);
+  }
+
   // If acting on someone else, require admin-like access (we enforce via has_entity_access + role check)
   if (targetUserId !== user!.id) {
     const { data: roles, error: roleErr } = await serviceClient

@@ -45,17 +45,17 @@ serve(async (req) => {
       );
     }
 
-    // Verify user is a doctor or admin
+    // Restrict SMS queue processing to platform administrators only
     const { data: roles, error: rolesError } = await supabaseAuth
       .from('user_roles')
       .select('role')
       .eq('user_id', user.id)
-      .in('role', ['doctor', 'admin', 'super_admin']);
+      .in('role', ['admin', 'super_admin']);
 
     if (rolesError || !roles || roles.length === 0) {
-      console.error('Authorization failed: user is not a doctor/admin', { userId: user.id });
+      console.error('Authorization failed: admin role required', { userId: user.id });
       return new Response(
-        JSON.stringify({ error: 'Unauthorized: doctor or admin role required' }),
+        JSON.stringify({ error: 'Unauthorized: admin role required' }),
         { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -84,7 +84,7 @@ serve(async (req) => {
 
     for (const sms of pendingSMS || []) {
       try {
-        console.log(`Sending SMS to ${sms.phone}...`);
+        console.log(`Sending queued SMS ${sms.id}...`);
 
         // Send via Twilio
         const response = await fetch(

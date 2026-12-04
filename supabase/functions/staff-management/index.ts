@@ -1,6 +1,7 @@
 // File: supabase/functions/staff-management/index.ts
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient, type User } from "https://esm.sh/@supabase/supabase-js@2";
+import { escapeHtml, getApprovedOrigin } from "../_shared/safe-origin.ts";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -200,6 +201,24 @@ function sanitizeStaffUpdates(entityType: EntityType, updates: Record<string, un
   return cleaned;
 }
 
+const ALLOWED_INVITE_ROLES: Record<EntityType, Set<string>> = {
+  practice: new Set([
+    "clinic_staff",
+    "clinic_admin",
+    "receptionist",
+    "nurse",
+    "billing_manager",
+    "internal_lab_tech",
+    "internal_imaging_tech",
+    "doctor",
+    "staff",
+    "manager",
+  ]),
+  pharmacy: new Set(["pharmacy_staff", "pharmacist", "pharmacy_admin"]),
+  lab: new Set(["lab_staff", "lab_technician", "lab_admin"]),
+  imaging_center: new Set(["imaging_staff", "imaging_admin"]),
+};
+
 async function maybeSendInviteEmail(args: {
   to: string;
   inviteUrl: string;
@@ -212,18 +231,25 @@ async function maybeSendInviteEmail(args: {
   const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
   if (!RESEND_API_KEY) return;
 
-  const subject = `You're invited to join ${args.entityName}`;
+  const safeEntityName = escapeHtml(args.entityName);
+  const safeInviteeName = escapeHtml(args.inviteeName || "there");
+  const safeInviterName = escapeHtml(args.inviterName || "An admin");
+  const safeRole = escapeHtml(args.role);
+  const safeCustomMessage = args.customMessage ? escapeHtml(args.customMessage.slice(0, 1000)) : "";
+  const safeInviteUrl = escapeHtml(args.inviteUrl);
+
+  const subject = `You're invited to join ${String(args.entityName || "Organization").replace(/[\r\n]+/g, " ").slice(0, 120)}`;
   const html = `
     <div style="font-family:Arial,sans-serif; line-height:1.5">
       <h2>Staff Invitation</h2>
-      <p>Hi ${args.inviteeName || "there"},</p>
-      <p>${args.inviterName || "An admin"} invited you to join <b>${args.entityName}</b> as <b>${args.role}</b>.</p>
-      ${args.customMessage ? `<p style="margin-top:12px"><i>\"${args.customMessage}\"</i></p>` : ""}
+      <p>Hi ${safeInviteeName},</p>
+      <p>${safeInviterName} invited you to join <b>${safeEntityName}</b> as <b>${safeRole}</b>.</p>
+      ${safeCustomMessage ? `<p style="margin-top:12px"><i>&quot;${safeCustomMessage}&quot;</i></p>` : ""}
       <p style="margin-top:16px">
-        <a href="${args.inviteUrl}" style="display:inline-block; padding:10px 14px; background:#2563eb; color:#fff; border-radius:6px; text-decoration:none;">Accept Invitation</a>
+        <a href="${safeInviteUrl}" style="display:inline-block; padding:10px 14px; background:#2563eb; color:#fff; border-radius:6px; text-decoration:none;">Accept Invitation</a>
       </p>
       <p>If the button doesn't work, copy/paste:</p>
-      <p>${args.inviteUrl}</p>
+      <p>${safeInviteUrl}</p>
     </div>
   `;
 
@@ -294,6 +320,22 @@ serve(async (req) => {
       const email = body.email?.trim().toLowerCase();
       if (!email || !email.includes("@")) return badRequest("Invalid email");
       if (!body.role) return badRequest("Missing role");
+      const normalizedRole = String(body.role).trim();
+      if (!ALLOWED_INVITE_ROLES[entityType]?.has(normalizedRole)) {
+        return badRequest("Invalid or privileged role for this organization");
+      }
+
+      // Cap outbound invite volume per entity (max 30 invites per hour) to prevent email abuse
+      const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+      const { count: recentCount } = await service
+        .from("staff_invitations")
+        .select("id", { count: "exact", head: true })
+        .eq("entity_type", entityType)
+        .eq("entity_id", entityId)
+        .gte("created_at", oneHourAgo);
+      if ((recentCount ?? 0) >= 30) {
+        return json({ error: "Too many invitations sent recently. Please try again later." }, 429);
+      }
 
       const { data: existingProfile } = await service
         .from("profiles")
@@ -313,7 +355,7 @@ serve(async (req) => {
           email,
           phone: body.phone ?? null,
           full_name: body.fullName ?? null,
-          role: body.role,
+          role: normalizedRole,
           custom_message: body.customMessage ?? null,
           status,
           invite_type: inviteType,
@@ -330,8 +372,8 @@ serve(async (req) => {
 
       const sendEmail = body.sendEmail !== false;
       if (sendEmail) {
-        const platformUrl = body.platformUrl || Deno.env.get("FRONTEND_URL") || "";
-        const inviteUrl = `${platformUrl || ""}/accept-invite/${invite.invite_token}`;
+        const approvedOrigin = getApprovedOrigin(body.platformUrl || Deno.env.get("FRONTEND_URL"));
+        const inviteUrl = `${approvedOrigin}/accept-invite/${encodeURIComponent(invite.invite_token)}`;
 
         let entityName = "Organization";
         const entityTable =

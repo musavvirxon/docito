@@ -2,6 +2,7 @@
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { requireActiveSubscriptionOrTrial } from "../_shared/subscription-guard.ts";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -111,6 +112,10 @@ serve(async (req) => {
     if (!allowed) return json({ ok: false, error: "Forbidden" }, 403);
 
     const serviceClient = createClient(env.url, env.service);
+    const sub = await requireActiveSubscriptionOrTrial(userClient, serviceClient, u.user.id);
+    if (!sub.allowed) {
+      return json({ ok: false, error: "Subscription required", code: sub.reason }, 402);
+    }
 
     const [{ data: cats, error: cErr }, { data: entries, error: eErr }] = await Promise.all([
       serviceClient

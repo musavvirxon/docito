@@ -1,3 +1,6 @@
+import { safeFetchImageBytes } from "../_shared/safe-image-fetch.ts";
+
+// SSRF-safe logo loader
 // File: supabase/functions/referral-generate-pdf/index.ts
 /**
  * Referral PDF generator (Docito)
@@ -1243,17 +1246,10 @@ serve(async (req) => {
     let entityLogo: any = null;
     if (entityLogoUrl && /^https?:\/\//i.test(entityLogoUrl)) {
       try {
-        const res = await fetch(entityLogoUrl, { redirect: "follow" });
-        if (res.ok) {
-          const ct = (res.headers.get("content-type") || "").toLowerCase();
-          const ab = await res.arrayBuffer();
-          if (ab.byteLength <= 2_000_000) {
-            const u = entityLogoUrl.toLowerCase();
-            const isPng = ct.includes("png") || u.endsWith(".png");
-            const isJpg = ct.includes("jpeg") || ct.includes("jpg") || u.endsWith(".jpg") || u.endsWith(".jpeg");
-            if (isPng) entityLogo = await pdfDoc.embedPng(new Uint8Array(ab));
-            else if (isJpg) entityLogo = await pdfDoc.embedJpg(new Uint8Array(ab));
-          }
+        const img = await safeFetchImageBytes(entityLogoUrl, 2_000_000);
+        if (img.bytes.length) {
+          if (img.type === "png") entityLogo = await pdfDoc.embedPng(img.bytes);
+          else if (img.type === "jpg") entityLogo = await pdfDoc.embedJpg(img.bytes);
         }
       } catch { /* silent */ }
     }

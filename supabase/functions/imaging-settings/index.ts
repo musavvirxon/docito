@@ -123,13 +123,37 @@ async function tableExists(client: Client, tableName: string): Promise<boolean> 
   return Boolean(res.rows?.[0]?.exists);
 }
 
-async function ensureCenterAccessPg(client: Client, userId: string, centerId: string): Promise<boolean> {
+async function ensureCenterAccessPg(
+  client: Client,
+  userId: string,
+  centerId: string,
+  requireAdmin = false,
+): Promise<boolean> {
+  // super_admin?
+  const superAdmin = await client.queryObject<{ role: string }>({
+    text: `select role::text as role from public.user_roles where user_id = $1 and role = 'super_admin' limit 1`,
+    args: [userId],
+  });
+  if (superAdmin.rows.length) return true;
+
   // admin?
   const admin = await client.queryObject<{ id: string }>({
     text: `select id from public.imaging_centers where id = $1 and admin_id = $2 limit 1`,
     args: [centerId, userId],
   });
   if (admin.rows.length) return true;
+
+  if (requireAdmin) {
+    const adminStaff = await client.queryObject<{ id: string }>({
+      text: `select id
+       from public.imaging_staff
+       where imaging_center_id = $1 and user_id = $2 and status = 'active'
+         and role in ('imaging_admin', 'admin', 'manager')
+       limit 1`,
+      args: [centerId, userId],
+    });
+    return adminStaff.rows.length > 0;
+  }
 
   // staff?
   const staff = await client.queryObject<{ id: string }>({
@@ -327,7 +351,8 @@ serve(async (req) => {
   try {
     await client.connect();
 
-    const allowed = await ensureCenterAccessPg(client, auth.userId, centerId);
+    const requireAdmin = body.action === "save";
+    const allowed = await ensureCenterAccessPg(client, auth.userId, centerId, requireAdmin);
     if (!allowed) return json({ ok: false, error: "Forbidden" } satisfies RespBody, 403);
 
     // If the table truly doesn't exist, return available=false (no more schema-cache guessing).

@@ -235,7 +235,8 @@ serve(async (req) => {
       const expectedPrefix = `${entityType}/${entityId}/`;
       if (!objectPath.startsWith(expectedPrefix)) return json({ ok: false, error: "Forbidden" }, 403);
 
-      const expiresIn = typeof b.expiresIn === "number" && b.expiresIn > 0 ? Math.min(b.expiresIn, 3600) : 600;
+      // Short-lived download URL (max 60s) so revoked staff cannot continue downloading files
+      const expiresIn = typeof b.expiresIn === "number" && b.expiresIn > 0 ? Math.min(b.expiresIn, 60) : 60;
 
       const { data: signed, error: sErr } = await admin.storage.from(bucket).createSignedUrl(objectPath, expiresIn);
       if (sErr) throw sErr;

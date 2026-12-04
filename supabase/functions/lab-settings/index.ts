@@ -68,7 +68,15 @@ async function requireEnv() {
   return { ok: true as const, url, anon, service };
 }
 
-async function assertLabAccess(serviceClient: any, userId: string, labCenterId: string) {
+async function assertLabAccess(serviceClient: any, userId: string, labCenterId: string, requireAdmin = false) {
+  const { data: superRole } = await serviceClient
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId)
+    .eq("role", "super_admin")
+    .maybeSingle();
+  if (superRole) return true;
+
   const { data: adminRow, error: adminErr } = await serviceClient
     .from("lab_centers")
     .select("id, admin_id")
@@ -77,6 +85,17 @@ async function assertLabAccess(serviceClient: any, userId: string, labCenterId: 
 
   if (adminErr) throw adminErr;
   if ((adminRow as any)?.admin_id === userId) return true;
+  if (requireAdmin) {
+    const { data: adminStaff } = await serviceClient
+      .from("lab_staff")
+      .select("id")
+      .eq("lab_center_id", labCenterId)
+      .eq("user_id", userId)
+      .eq("status", "active")
+      .in("role", ["lab_admin", "admin", "manager"])
+      .maybeSingle();
+    return Boolean((adminStaff as any)?.id);
+  }
 
   const { data: staffRow, error: staffErr } = await serviceClient
     .from("lab_staff")
@@ -116,7 +135,8 @@ serve(async (req) => {
   const labCenterId = (body as any)?.labCenterId;
   if (!labCenterId) return json({ ok: false, error: "Missing labCenterId" }, 400);
 
-  const allowed = await assertLabAccess(service, userRes.user.id, labCenterId);
+  const requireAdmin = body.action === "save";
+  const allowed = await assertLabAccess(service, userRes.user.id, labCenterId, requireAdmin);
   if (!allowed) return json({ ok: false, error: "Forbidden" }, 403);
 
   try {

@@ -180,7 +180,7 @@ Deno.serve(async (req) => {
         ${post.published_at ? `<time datetime="${post.published_at}">${new Date(post.published_at).toLocaleDateString()}</time>` : ""}
         ${post.cover_image ? `<img src="${escapeHtml(post.cover_image)}" alt="${escapeHtml(post.title || "")}" />` : ""}
         <div>${bodyHtml}</div>
-        ${(post.tags || []).length > 0 ? `<footer><p>Tags: ${(post.tags as string[]).join(", ")}</p></footer>` : ""}
+        ${(post.tags || []).length > 0 ? `<footer><p>Tags: ${(post.tags as string[]).map((t) => escapeHtml(String(t ?? ""))).join(", ")}</p></footer>` : ""}
     </article>
 </body>
 </html>`;

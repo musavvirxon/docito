@@ -2,6 +2,7 @@
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { requireActiveSubscriptionOrTrial } from "../_shared/subscription-guard.ts";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -122,6 +123,11 @@ serve(async (req) => {
   try {
     const allowed = await assertPracticeAccess(service, userRes.user.id, practiceId);
     if (!allowed) return json({ ok: false, error: "Forbidden" }, 403);
+
+    const sub = await requireActiveSubscriptionOrTrial(authed, service, userRes.user.id);
+    if (!sub.allowed) {
+      return json({ ok: false, error: "Subscription required", code: sub.reason }, 402);
+    }
 
     const [{ data: appts, error: aErr }, { data: prevAppts, error: paErr }] = await Promise.all([
       service

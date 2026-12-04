@@ -18,7 +18,7 @@ import {
   DOCITO_LOGO_PNG_BASE64,
   DOCITO_LOGO_FULL_PNG_BASE64,
   DOCITO_FONT_TTF_BASE64,
-} from "../invoice-generate-pdf/assets.ts";
+} from "../_shared/docito-logo-assets.ts";
 
 type Locale = "en" | "ru" | "uz" | "tr" | "ar" | "ja" | "ko" | "zh" | "es" | "pt" | "de";
 
@@ -89,18 +89,10 @@ function wrap(text: string, font: PDFFont, size: number, maxW: number, locale: L
   return out;
 }
 
+import { safeFetchImageBytes } from "../_shared/safe-image-fetch.ts";
+
 async function fetchImageBytes(url: string, maxBytes = 2_000_000): Promise<{ bytes: Uint8Array; type: "png" | "jpg" | null }> {
-  try {
-    const res = await fetch(url, { redirect: "follow" });
-    if (!res.ok) return { bytes: new Uint8Array(0), type: null };
-    const ct = (res.headers.get("content-type") || "").toLowerCase();
-    const ab = await res.arrayBuffer();
-    if (ab.byteLength > maxBytes) return { bytes: new Uint8Array(0), type: null };
-    const u = url.toLowerCase();
-    const isPng = ct.includes("png") || u.endsWith(".png");
-    const isJpg = ct.includes("jpeg") || ct.includes("jpg") || u.endsWith(".jpg") || u.endsWith(".jpeg");
-    return { bytes: new Uint8Array(ab), type: isPng ? "png" : isJpg ? "jpg" : null };
-  } catch { return { bytes: new Uint8Array(0), type: null }; }
+  return safeFetchImageBytes(url, maxBytes);
 }
 
 serve(async (req) => {
@@ -142,7 +134,14 @@ serve(async (req) => {
       const { data: p } = await svc.from("practices").select("id").eq("id", r.practice_id).eq("admin_id", userId).maybeSingle();
       if (p) allowed = true;
       if (!allowed) {
-        const { data: st } = await svc.from("clinic_staff").select("id").eq("practice_id", r.practice_id).eq("user_id", userId).eq("status", "active").maybeSingle();
+        const { data: st } = await svc
+          .from("clinic_staff")
+          .select("id")
+          .eq("practice_id", r.practice_id)
+          .eq("user_id", userId)
+          .eq("status", "active")
+          .eq("can_manage_billing", true)
+          .maybeSingle();
         if (st) allowed = true;
       }
     }

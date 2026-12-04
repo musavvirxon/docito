@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { requireActiveSubscriptionOrTrial } from "../_shared/subscription-guard.ts";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -78,7 +79,12 @@ function requireEnv() {
   return { ok: true as const, url, anon, service };
 }
 
-async function assertPracticeAccess(serviceClient: any, userId: string, practiceId: string) {
+async function assertPracticeAccess(
+  serviceClient: any,
+  userId: string,
+  practiceId: string,
+  requireBilling = false,
+) {
   // Owner/admin
   const { data: practice, error: pErr } = await serviceClient
     .from("practices")
@@ -91,27 +97,36 @@ async function assertPracticeAccess(serviceClient: any, userId: string, practice
   // Current staff relationship
   const { data: clinicStaff, error: csErr } = await serviceClient
     .from("clinic_staff")
-    .select("id, status")
+    .select("id, status, can_manage_billing, staff_role")
     .eq("practice_id", practiceId)
     .eq("user_id", userId)
     .maybeSingle();
   if (csErr) {
     // clinic_staff might not exist in some projects; ignore and continue
   } else if ((clinicStaff as any)?.id && String((clinicStaff as any).status || "active") === "active") {
-    return true;
+    if (!requireBilling) return true;
+    if (
+      (clinicStaff as any).can_manage_billing === true ||
+      ["clinic_admin", "admin", "billing_manager"].includes(String((clinicStaff as any).staff_role || ""))
+    ) {
+      return true;
+    }
   }
 
   // Legacy staff relationship
   const { data: staff, error: sErr } = await serviceClient
     .from("practice_staff")
-    .select("id, status")
+    .select("id, status, role")
     .eq("practice_id", practiceId)
     .eq("user_id", userId)
     .maybeSingle();
   if (sErr) {
     // practice_staff might not exist; ignore and continue
   } else if ((staff as any)?.id && String((staff as any).status || "active") === "active") {
-    return true;
+    if (!requireBilling) return true;
+    if (["clinic_admin", "admin", "billing_manager"].includes(String((staff as any).role || ""))) {
+      return true;
+    }
   }
 
   // Super admin
@@ -183,8 +198,20 @@ serve(async (req) => {
   const service = createClient(env.url, env.service);
 
   try {
-    const allowed = await assertPracticeAccess(service, userRes.user.id, practiceId);
+    const allowed = await assertPracticeAccess(
+      service,
+      userRes.user.id,
+      practiceId,
+      action === "billing",
+    );
     if (!allowed) return json({ ok: false, error: "Forbidden" }, 403);
+
+    if (action === "analytics") {
+      const sub = await requireActiveSubscriptionOrTrial(authed, service, userRes.user.id);
+      if (!sub.allowed) {
+        return json({ ok: false, error: "Subscription required", code: sub.reason }, 402);
+      }
+    }
 
     if (action === "billing") {
       const limit = clampInt((body as any)?.limit, 1, 200, 10);

@@ -185,7 +185,11 @@ export const usePharmacy = (pharmacyId?: string) => {
 
   const updatePharmacy = async (id: string, updates: Partial<Pharmacy>) => {
     try {
-      const { data, error } = await supabase.from("pharmacies").update(updates).eq("id", id).select().single();
+      // Strip platform-managed verification fields before updating
+      const { verified: _v, verification_status: _vs, ...safeUpdates } = updates as Partial<Pharmacy> & {
+        verification_status?: unknown;
+      };
+      const { data, error } = await supabase.from("pharmacies").update(safeUpdates).eq("id", id).select().single();
       if (error) throw error;
       toast.success("Pharmacy updated successfully");
       setPharmacy(data as Pharmacy);

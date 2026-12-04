@@ -106,7 +106,15 @@ function getServiceClient() {
   });
 }
 
-async function ensurePharmacyAccess(supabase: any, userId: string, pharmacyId: string) {
+async function ensurePharmacyAccess(supabase: any, userId: string, pharmacyId: string, requireAdmin = false) {
+  const superRole = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId)
+    .eq("role", "super_admin")
+    .maybeSingle();
+  if ((superRole.data as any)?.role) return true;
+
   // Admin
   const admin = await supabase
     .from("pharmacies")
@@ -115,6 +123,17 @@ async function ensurePharmacyAccess(supabase: any, userId: string, pharmacyId: s
     .eq("admin_id", userId)
     .maybeSingle();
   if ((admin.data as any)?.id) return true;
+  if (requireAdmin) {
+    const adminStaff = await supabase
+      .from("pharmacy_staff")
+      .select("id")
+      .eq("pharmacy_id", pharmacyId)
+      .eq("user_id", userId)
+      .eq("status", "active")
+      .in("role", ["pharmacy_admin", "admin", "manager"])
+      .maybeSingle();
+    return Boolean((adminStaff.data as any)?.id);
+  }
 
   // Staff
   const staff = await supabase
@@ -288,7 +307,8 @@ serve(async (req) => {
   const pharmacyId = String((body as any)?.pharmacyId || "").trim();
   if (!pharmacyId) return badRequest("pharmacyId is required");
 
-  const allowed = await ensurePharmacyAccess(supabase, authed.userId, pharmacyId);
+  const requireAdmin = action === "save";
+  const allowed = await ensurePharmacyAccess(supabase, authed.userId, pharmacyId, requireAdmin);
   if (!allowed) return unauthorized("Not authorized for this pharmacy");
 
   try {

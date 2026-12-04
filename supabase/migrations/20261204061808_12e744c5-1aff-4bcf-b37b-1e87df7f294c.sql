@@ -1,0 +1,11 @@
+REVOKE EXECUTE ON FUNCTION public.guard_billing_transaction_update() FROM public, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.guard_entity_verified_column() FROM public, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.guard_platform_billing_invoice() FROM public, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.account_analytics(uuid, integer) FROM public, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.account_analytics(uuid, integer) TO service_role;
+REVOKE EXECUTE ON FUNCTION public.get_doctor_referral_stats(uuid) FROM public, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_doctor_referral_stats(uuid) TO service_role;
+REVOKE EXECUTE ON FUNCTION public.finance_entries_export(text, uuid, date, date) FROM public, anon;
+REVOKE EXECUTE ON FUNCTION public.finance_recurring_rule_deactivate(text, uuid, uuid) FROM public, anon;
+REVOKE EXECUTE ON FUNCTION public.finance_recurring_rule_upsert(text, uuid, uuid, text, uuid, text, integer, text, text, text, integer, integer, integer, boolean, text) FROM public, anon;
+REVOKE EXECUTE ON FUNCTION public.finance_category_get_or_create(text, uuid, text, uuid, text) FROM public, anon;

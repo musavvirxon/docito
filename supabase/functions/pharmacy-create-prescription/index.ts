@@ -139,6 +139,39 @@ serve(async (req) => {
     const allowed = await assertPharmacyAccess(service, userRes.user.id, pharmacyId);
     if (!allowed.ok) return okFalse(allowed.reason || "Forbidden");
 
+    // If linking to a registered patient account, verify this pharmacy has a relationship or verified contact match
+    if (patientId) {
+      const [{ data: existingRx }, { data: existingOrder }] = await Promise.all([
+        service
+          .from("prescriptions")
+          .select("id")
+          .eq("pharmacy_id", pharmacyId)
+          .eq("patient_id", patientId)
+          .limit(1)
+          .maybeSingle(),
+        service
+          .from("pharmacy_orders")
+          .select("id")
+          .eq("pharmacy_id", pharmacyId)
+          .eq("patient_id", patientId)
+          .limit(1)
+          .maybeSingle(),
+      ]);
+
+      if (!existingRx && !existingOrder) {
+        const { data: prof } = await service
+          .from("profiles")
+          .select("user_id, phone, email")
+          .eq("user_id", patientId)
+          .maybeSingle();
+        const phoneMatch = prof?.phone && patientPhone && String(prof.phone).replace(/\D/g, "") === patientPhone.replace(/\D/g, "");
+        const emailMatch = prof?.email && patientEmail && String(prof.email).toLowerCase() === patientEmail.toLowerCase();
+        if (!prof || (!phoneMatch && !emailMatch)) {
+          return okFalse("Patient account is not associated with this pharmacy");
+        }
+      }
+    }
+
     // Walk-in registry (only if patientId not provided)
     let facilityPatientId: string | null = null;
     if (!patientId) {

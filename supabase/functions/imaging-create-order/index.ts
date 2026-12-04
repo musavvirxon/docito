@@ -77,7 +77,9 @@ async function assertImagingAccess(service: any, userId: string, centerId: strin
 
   const s = staff as any;
   if (!s?.id || s.status !== "active") return { ok: false as const, reason: "Not assigned to this imaging center" };
-  if (!s.can_view_orders) return { ok: false as const, reason: "Missing permission: can_view_orders" };
+  if (!s.can_view_orders || (!s.can_process_scans && !s.can_upload_results)) {
+    return { ok: false as const, reason: "Missing permission to create imaging orders" };
+  }
   return { ok: true as const, role: "staff" as const };
 }
 
@@ -129,6 +131,31 @@ serve(async (req) => {
   try {
     const allowed = await assertImagingAccess(service, userRes.user.id, centerId);
     if (!allowed.ok) return okFalse(allowed.reason || "Forbidden");
+
+    // If linking to a registered patient account, verify this center has an existing relationship with that patient
+    if (patientId) {
+      const { data: existingRef } = await service
+        .from("referrals")
+        .select("id")
+        .eq("patient_id", patientId)
+        .or(`receiver_entity_id.eq.${centerId},referrer_entity_id.eq.${centerId}`)
+        .limit(1)
+        .maybeSingle();
+
+      if (!existingRef) {
+        // Also check matching verified profile contact info + existing order/referral relationship
+        const { data: prof } = await service
+          .from("profiles")
+          .select("user_id, phone, email")
+          .eq("user_id", patientId)
+          .maybeSingle();
+        const phoneMatch = prof?.phone && patientPhone && String(prof.phone).replace(/\D/g, "") === patientPhone.replace(/\D/g, "");
+        const emailMatch = prof?.email && patientEmail && String(prof.email).toLowerCase() === patientEmail.toLowerCase();
+        if (!prof || (!phoneMatch && !emailMatch)) {
+          return okFalse("Patient account is not authorized for this imaging center");
+        }
+      }
+    }
 
     let facilityPatientId: string | null = null;
     if (!patientId) {

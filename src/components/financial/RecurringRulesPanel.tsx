@@ -169,7 +169,8 @@ function fmtTs(ts: string | null | undefined) {
 }
 
 function escapeCsvCell(v: unknown) {
-  const s = String(v ?? "");
+  let s = String(v ?? "");
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
   return s;
 }

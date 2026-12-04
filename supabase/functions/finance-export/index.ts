@@ -2,6 +2,8 @@
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { escapeCsvCellSafe } from "../_shared/safe-origin.ts";
+import { assertFinanceManagementAccess } from "../_shared/finance-rbac.ts";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -69,11 +71,7 @@ function clampIsoOrNull(s?: string): string | null {
 }
 
 function escapeCsvCell(v: unknown): string {
-  const s = String(v ?? "");
-  if (s.includes('"') || s.includes(",") || s.includes("\n") || s.includes("\r")) {
-    return `"${s.replaceAll('"', '""')}"`;
-  }
-  return s;
+  return escapeCsvCellSafe(v);
 }
 
 function toCsv(headers: string[], rows: Array<Record<string, unknown>>): string {
@@ -133,7 +131,10 @@ serve(async (req) => {
   if (kind !== "entries" && kind !== "payroll_runs") return json({ ok: false, error: "Invalid kind" }, 400);
 
   try {
-    const allowed = await assertAccess(userClient, entityType, entityId);
+    const allowed =
+      kind === "payroll_runs"
+        ? await assertFinanceManagementAccess(userClient, entityType, entityId)
+        : await assertAccess(userClient, entityType, entityId);
     if (!allowed) return json({ ok: false, error: "Forbidden" }, 403);
 
     const serviceClient = createClient(env.url, env.service);

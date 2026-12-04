@@ -14,8 +14,9 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { PDFDocument, StandardFonts, rgb } from "https://esm.sh/pdf-lib@1.17.1";
 import QRCode from "https://esm.sh/qrcode@1.5.3";
-import { DOCITO_LOGO_PNG_BASE64, DOCITO_LOGO_FULL_PNG_BASE64 } from "../invoice-generate-pdf/assets.ts";
+import { DOCITO_LOGO_PNG_BASE64, DOCITO_LOGO_FULL_PNG_BASE64 } from "../_shared/docito-logo-assets.ts";
 import { loadDoctorBranding } from "../_shared/branding.ts";
+import { safeFetchImageBytes } from "../_shared/safe-image-fetch.ts";
 
 function b64ToBytes(s: string): Uint8Array {
   const clean = (s || "").replace(/\s+/g, "");
@@ -29,17 +30,7 @@ function b64ToBytes(s: string): Uint8Array {
 }
 
 async function fetchImageBytesAS(url: string, maxBytes = 2_000_000): Promise<{ bytes: Uint8Array; type: "png" | "jpg" | null }> {
-  try {
-    const res = await fetch(url, { redirect: "follow" });
-    if (!res.ok) return { bytes: new Uint8Array(0), type: null };
-    const ct = (res.headers.get("content-type") || "").toLowerCase();
-    const ab = await res.arrayBuffer();
-    if (ab.byteLength > maxBytes) return { bytes: new Uint8Array(0), type: null };
-    const u = url.toLowerCase();
-    const isPng = ct.includes("png") || u.endsWith(".png");
-    const isJpg = ct.includes("jpeg") || ct.includes("jpg") || u.endsWith(".jpg") || u.endsWith(".jpeg");
-    return { bytes: new Uint8Array(ab), type: isPng ? "png" : isJpg ? "jpg" : null };
-  } catch { return { bytes: new Uint8Array(0), type: null }; }
+  return safeFetchImageBytes(url, maxBytes);
 }
 
 const corsHeaders = {
@@ -191,16 +182,38 @@ serve(async (req) => {
     const isDoctor = !!doctorRow && (doctorRow as any).user_id === user.id;
 
     if (!isPatient && !isDoctor) {
-      // Allow if user is admin/staff of the appointment's practice
-      const { data: staffRows } = appt.practice_id
-        ? await admin
+      const { data: superRole } = await admin
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .in("role", ["super_admin", "admin"])
+        .limit(1);
+      const isPlatformAdmin = Boolean(superRole && superRole.length > 0);
+
+      let isAuthorizedPracticeMember = isPlatformAdmin;
+      if (!isAuthorizedPracticeMember && appt.practice_id) {
+        const { data: practiceRow } = await admin
+          .from("practices")
+          .select("id")
+          .eq("id", appt.practice_id)
+          .eq("admin_id", user.id)
+          .maybeSingle();
+        if (practiceRow) {
+          isAuthorizedPracticeMember = true;
+        } else {
+          const { data: staffRows } = await admin
             .from("clinic_staff")
             .select("id")
             .eq("practice_id", appt.practice_id)
             .eq("user_id", user.id)
-            .limit(1)
-        : { data: [] };
-      if (!staffRows || staffRows.length === 0) {
+            .eq("status", "active")
+            .eq("can_view_medical_records", true)
+            .limit(1);
+          isAuthorizedPracticeMember = Boolean(staffRows && staffRows.length > 0);
+        }
+      }
+
+      if (!isAuthorizedPracticeMember) {
         return new Response(JSON.stringify({ error: "Forbidden" }), {
           status: 403,
           headers: { ...corsHeaders, "Content-Type": "application/json" },

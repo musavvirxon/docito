@@ -1,6 +1,7 @@
 // Path: supabase/functions/entity-dashboard/index.ts
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { requireActiveSubscriptionOrTrial } from "../_shared/subscription-guard.ts";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -232,6 +233,15 @@ serve(async (req) => {
     if (action === "analytics") {
       const allowed = Boolean(authz.scope.is_admin) || hasPermission(authz.scope, "can_view_analytics") || hasPermission(authz.scope, "can_manage_billing");
       if (!allowed) return json({ ok: false, error: "Forbidden" }, 403);
+
+      const userClient = createClient(env.url, env.anon, {
+        global: { headers: { Authorization: authHeader } },
+        auth: { persistSession: false },
+      });
+      const sub = await requireActiveSubscriptionOrTrial(userClient, admin, authz.userId);
+      if (!sub.allowed) {
+        return json({ ok: false, error: "Subscription required", code: sub.reason }, 402);
+      }
 
       const days = clampInt((body as any)?.days, 7, 365, 30);
 

@@ -35,11 +35,11 @@ export interface ShowcaseAsset {
 
 export const SHOWCASE_BUCKET = "showcase";
 
-/** Signed URL helper for the private showcase bucket. */
+/** Signed URL helper for the private showcase bucket (issued via edge function). */
 export async function getShowcaseSignedUrl(path: string, expiresIn = 60 * 60 * 6) {
-  const { data, error } = await supabase.storage
-    .from(SHOWCASE_BUCKET)
-    .createSignedUrl(path, expiresIn);
+  const { data, error } = await supabase.functions.invoke("showcase-signed-url", {
+    body: { path, expiresIn },
+  });
   if (error) return null;
   return data?.signedUrl ?? null;
 }
