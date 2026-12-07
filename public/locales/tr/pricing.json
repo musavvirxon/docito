@@ -57,7 +57,7 @@
       },
       "freeTrial": {
         "q": "Ücretsiz deneme mevcut mu?",
-        "a": "Evet! Tüm yeni kullanıcılar tamamen ücretsiz olan Access planımızla başlar. Ek özellikleri açmak için istediğiniz zaman ücretli bir plana yükseltebilirsiniz."
+        "a": "Doktorlar ve sağlık kuruluşları kayıt tarihinden itibaren 30 günlük ücretsiz deneme alır. Deneme sonrasında panele erişmeye devam etmek için abonelik gerekir. Hasta hesapları ücretsiz kalır."
       },
       "dataDowngrade": {
         "q": "Düşürsem verilerime ne olur?",

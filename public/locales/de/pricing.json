@@ -57,7 +57,7 @@
       },
       "freeTrial": {
         "q": "Gibt es eine kostenlose Testversion?",
-        "a": "Ja! Alle neuen Benutzer beginnen mit unserem Access-Plan, der vollständig kostenlos ist. Sie können jederzeit auf einen kostenpflichtigen Plan upgraden, um zusätzliche Funktionen freizuschalten."
+        "a": "Ärzte und Gesundheitseinrichtungen erhalten ab der Anmeldung eine kostenlose 30-tägige Testphase. Danach ist ein Abonnement erforderlich, um das Dashboard weiter zu nutzen. Patientenkonten bleiben kostenlos."
       },
       "dataDowngrade": {
         "q": "Was passiert mit meinen Daten, wenn ich herabstufe?",

@@ -57,7 +57,7 @@
       },
       "freeTrial": {
         "q": "¿Hay una prueba gratuita disponible?",
-        "a": "¡Sí! Todos los nuevos usuarios comienzan con nuestro plan Access que es completamente gratuito. Puedes actualizar a un plan de pago en cualquier momento para desbloquear funciones adicionales."
+        "a": "Los médicos y centros sanitarios reciben una prueba gratuita de 30 días desde el registro. Después se necesita una suscripción para seguir accediendo al panel. Las cuentas de pacientes siguen siendo gratuitas."
       },
       "dataDowngrade": {
         "q": "¿Qué pasa con mis datos si degradé?",

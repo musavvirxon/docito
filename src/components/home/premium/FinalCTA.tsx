@@ -72,7 +72,7 @@ export default function FinalCTA() {
                 }}
               >
                 <Rocket className="w-5 h-5" />
-                {t("finalCta.cta.primary", "Start free 14-day trial")}
+                {t("finalCta.cta.primary", "Start free 30-day trial")}
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </motion.div>
@@ -103,7 +103,7 @@ export default function FinalCTA() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="mt-8 text-sm text-muted-foreground"
           >
-            {t("finalCta.note", "Free 14-day trial • No credit card required • Cancel anytime")}
+            {t("finalCta.note", "Free 30-day trial • No credit card required • Cancel anytime")}
           </motion.p>
         </motion.div>
       </div>

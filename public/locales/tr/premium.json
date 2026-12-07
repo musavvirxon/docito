@@ -7,10 +7,10 @@
     },
     "docitoNetworkSubtitle": "Hastalar, doktorlar, klinikler, laboratuvarlar, görüntüleme merkezleri ve eczaneler için bağlı bir sağlık ağı; randevuları, kayıtları, sevkleri, tanıyı, reçeteleri, faturalandırmayı ve iletişimi tek yerde birleştirir.",
     "cta": {
-      "primary": "14 günlük ücretsiz denemeyi başlat",
+      "primary": "30 günlük ücretsiz denemeyi başlat",
       "secondary": "Nasıl çalışır?"
     },
-    "finePrint": "14 gün ücretsiz • Kart gerekmez • İstediğiniz zaman iptal",
+    "finePrint": "30 gün ücretsiz • Kart gerekmez • İstediğiniz zaman iptal",
     "title": {
       "line1": "Daha az bürokrasi. Daha çok bakım.",
       "line2": "Tüm sisteminiz için tek platform."
@@ -292,7 +292,7 @@
       }
     },
     "cta": {
-      "primary": "14 günlük ücretsiz denemeyi başlat",
+      "primary": "30 günlük ücretsiz denemeyi başlat",
       "secondary": "İş akışlarını gör"
     },
     "note": "Demo yok. Docito'yu hemen kullanmaya başlayın—uygunsa deneme sonrası abone olun."
@@ -476,10 +476,10 @@
     },
     "description": "Hesap oluşturun ve randevular, kayıtlar, reçeteler ve ödemeleri tek bir bağlı sistemde yönetin—hem hastalar hem sağlayıcılar için.",
     "cta": {
-      "primary": "14 günlük ücretsiz denemeyi başlat",
+      "primary": "30 günlük ücretsiz denemeyi başlat",
       "secondary": "Özellikleri keşfet"
     },
-    "note": "14 gün ücretsiz deneme • Kredi kartı gerekmez • İstediğiniz zaman iptal"
+    "note": "30 gün ücretsiz deneme • Kredi kartı gerekmez • İstediğiniz zaman iptal"
   },
   "features": {
     "multiCurrency": {

@@ -7,10 +7,10 @@
     },
     "docitoNetworkSubtitle": "One connected healthcare network for patients, doctors, clinics, labs, imaging centers, and pharmacies—built to unify scheduling, records, referrals, diagnostics, prescriptions, billing, and communication.",
     "cta": {
-      "primary": "Start free 14-day trial",
+      "primary": "Start free 30-day trial",
       "secondary": "Explore platform"
     },
-    "finePrint": "Free 14-day trial • No credit card required • Cancel anytime"
+    "finePrint": "Free 30-day trial • No credit card required • Cancel anytime"
   },
   "search": {
     "badge": "Find care",
@@ -286,7 +286,7 @@
       }
     },
     "cta": {
-      "primary": "Start free 14-day trial",
+      "primary": "Start free 30-day trial",
       "secondary": "See workflows"
     },
     "note": "No demo. Start using Docito right away—then subscribe after the trial if it fits."
@@ -470,9 +470,9 @@
     },
     "description": "Create an account and run appointments, records, prescriptions, and payments in one connected system—built for both patients and providers.",
     "cta": {
-      "primary": "Start free 14-day trial",
+      "primary": "Start free 30-day trial",
       "secondary": "Explore features"
     },
-    "note": "Free 14-day trial • No credit card required • Cancel anytime"
+    "note": "Free 30-day trial • No credit card required • Cancel anytime"
   }
 }

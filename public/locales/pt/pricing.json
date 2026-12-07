@@ -57,7 +57,7 @@
       },
       "freeTrial": {
         "q": "Há um teste gratuito disponível?",
-        "a": "Sim! Todos os novos usuários começam com nosso plano Access que é completamente gratuito. Você pode fazer upgrade para um plano pago a qualquer momento para desbloquear recursos adicionais."
+        "a": "Médicos e instituições de saúde recebem um teste gratuito de 30 dias a partir do cadastro. Após o teste, é necessária uma assinatura para continuar acessando o painel. As contas de pacientes permanecem gratuitas."
       },
       "dataDowngrade": {
         "q": "O que acontece com meus dados se eu fizer downgrade?",

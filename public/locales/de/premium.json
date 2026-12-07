@@ -7,10 +7,10 @@
     },
     "docitoNetworkSubtitle": "Ein vernetztes Gesundheitsnetzwerk für Patienten, Ärzte, Kliniken, Labore, Bildgebungszentren und Apotheken — entwickelt, um Termine, Akten, Überweisungen, Diagnostik, Rezepte, Abrechnung und Kommunikation zu vereinen.",
     "cta": {
-      "primary": "14 Tage kostenlos starten",
+      "primary": "30 Tage kostenlos starten",
       "secondary": "Plattform entdecken"
     },
-    "finePrint": "14 Tage gratis • Keine Kreditkarte erforderlich • Jederzeit kündbar",
+    "finePrint": "30 Tage gratis • Keine Kreditkarte erforderlich • Jederzeit kündbar",
     "title": {
       "line1": "Ein Netzwerk, eine Patient:innen-Reise",
       "line2": "Versorgung bleibt durchgängig verbunden"
@@ -292,7 +292,7 @@
       }
     },
     "cta": {
-      "primary": "14 Tage kostenlos starten",
+      "primary": "30 Tage kostenlos starten",
       "secondary": "Workflows ansehen"
     },
     "note": "Kein Demo. Starte sofort mit Docito—abonniere nach der Testphase, wenn es passt."
@@ -476,10 +476,10 @@
     },
     "description": "Erstelle ein Konto und steuere Termine, Akten, Rezepte und Zahlungen in einem verbundenen System—für Patient:innen und Anbieter.",
     "cta": {
-      "primary": "14 Tage kostenlos starten",
+      "primary": "30 Tage kostenlos starten",
       "secondary": "Funktionen entdecken"
     },
-    "note": "14 Tage gratis • Keine Kreditkarte erforderlich • Jederzeit kündbar"
+    "note": "30 Tage gratis • Keine Kreditkarte erforderlich • Jederzeit kündbar"
   },
   "features": {
     "multiCurrency": {

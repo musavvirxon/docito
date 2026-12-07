@@ -57,7 +57,7 @@
       },
       "freeTrial": {
         "q": "Is there a free trial available?",
-        "a": "Yes! All new users start with our Access plan which is completely free. You can upgrade to a paid plan at any time to unlock additional features."
+        "a": "Doctors and healthcare facilities receive a 30-day free trial from sign-up. A subscription is required to continue dashboard access after the trial. Patient accounts remain free."
       },
       "dataDowngrade": {
         "q": "What happens to my data if I downgrade?",

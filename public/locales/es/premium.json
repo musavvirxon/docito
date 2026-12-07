@@ -7,10 +7,10 @@
     },
     "docitoNetworkSubtitle": "Una red de salud conectada para pacientes, médicos, clínicas, laboratorios, centros de imagen y farmacias, creada para unificar agendas, historiales, derivaciones, diagnósticos, recetas, facturación y comunicación.",
     "cta": {
-      "primary": "Inicia prueba gratis de 14 días",
+      "primary": "Inicia prueba gratis de 30 días",
       "secondary": "Explorar plataforma"
     },
-    "finePrint": "Prueba gratis 14 días • Sin tarjeta • Cancela cuando quieras",
+    "finePrint": "Prueba gratis 30 días • Sin tarjeta • Cancela cuando quieras",
     "title": {
       "line1": "Una red, un recorrido del paciente",
       "line2": "La atención se mantiene conectada de punta a punta"
@@ -292,7 +292,7 @@
       }
     },
     "cta": {
-      "primary": "Inicia prueba gratis de 14 días",
+      "primary": "Inicia prueba gratis de 30 días",
       "secondary": "Ver flujos"
     },
     "note": "Sin demo. Empieza a usar Docito de inmediato—y suscríbete después de la prueba si encaja."
@@ -476,10 +476,10 @@
     },
     "description": "Crea una cuenta y gestiona citas, registros, recetas y pagos en un sistema conectado—para pacientes y proveedores.",
     "cta": {
-      "primary": "Inicia prueba gratis de 14 días",
+      "primary": "Inicia prueba gratis de 30 días",
       "secondary": "Explorar funciones"
     },
-    "note": "Prueba gratis 14 días • Sin tarjeta • Cancela cuando quieras"
+    "note": "Prueba gratis 30 días • Sin tarjeta • Cancela cuando quieras"
   },
   "features": {
     "multiCurrency": {

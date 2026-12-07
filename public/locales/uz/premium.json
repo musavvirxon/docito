@@ -7,10 +7,10 @@
     },
     "docitoNetworkSubtitle": "Bemorlar, shifokorlar, klinikalar, laboratoriyalar, tasvirlash markazlari va dorixonalar uchun yagona tibbiy tarmoq — qabul, kartalar, yo'llanmalar, diagnostika, retseptlar, hisob-kitob va aloqani birlashtiradi.",
     "cta": {
-      "primary": "14 kun bepul sinovni boshlash",
+      "primary": "30 kun bepul sinovni boshlash",
       "secondary": "Qanday ishlaydi"
     },
-    "finePrint": "14 kun bepul • Karta kerak emas • Istalgan payt bekor qilish",
+    "finePrint": "30 kun bepul • Karta kerak emas • Istalgan payt bekor qilish",
     "title": {
       "line1": "Kamroq byurokratiya. Ko‘proq parvarish.",
       "line2": "Butun tizimingiz uchun bitta platforma."
@@ -276,7 +276,7 @@
       }
     },
     "cta": {
-      "primary": "14 kun bepul sinovni boshlash",
+      "primary": "30 kun bepul sinovni boshlash",
       "secondary": "Ish oqimlarini ko‘rish"
     },
     "note": "Demo yo‘q. Docito'dan darhol foydalanishni boshlang — mos kelsa, sinovdan so‘ng obuna bo‘ling."
@@ -460,10 +460,10 @@
     },
     "description": "Hisob yarating va uchrashuvlar, yozuvlar, retseptlar va to‘lovlarni bitta bog‘langan tizimda yuriting — bemorlar va provayderlar uchun.",
     "cta": {
-      "primary": "14 kun bepul sinovni boshlash",
+      "primary": "30 kun bepul sinovni boshlash",
       "secondary": "Funksiyalarni ko‘rish"
     },
-    "note": "14 kun bepul sinov • Karta talab qilinmaydi • Istalgan payt bekor qilish mumkin"
+    "note": "30 kun bepul sinov • Karta talab qilinmaydi • Istalgan payt bekor qilish mumkin"
   },
   "features": {
     "multiCurrency": {

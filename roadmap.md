@@ -39,3 +39,9 @@
 - [x] Improve English homepage search snippet using visible clinic and booking services
 - [x] Remove shared homepage preview URL and align public landing pages with route-aware metadata
 - [x] Verify rendered metadata and record completed SEO corrections
+
+# Public trial wording
+
+- [x] Align homepage trial translations with 30-day access
+- [x] Align remaining public pages, legal trial descriptions and bundled blog offers
+- [x] Verify English homepage and signup link, all eleven locale values, and unchanged subscription tests (8 passed); non-English rendered language selection did not match the URL and remains unverified

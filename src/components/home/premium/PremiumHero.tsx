@@ -225,7 +225,7 @@ export default function PremiumHero() {
                 onClick={startTrial}
                 className="px-7 py-3 bg-primary text-primary-foreground font-medium rounded-full shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:scale-[1.02] active:scale-[0.98] transition-all inline-flex items-center justify-center gap-2"
               >
-                {t("hero.cta.primary", "Start free 14-day trial")}
+                {t("hero.cta.primary", "Start free 30-day trial")}
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -240,7 +240,7 @@ export default function PremiumHero() {
             <div className="text-sm text-muted-foreground">
               {t(
                 "hero.finePrint",
-                "Free 14-day trial • No credit card required • Cancel anytime",
+                "Free 30-day trial • No credit card required • Cancel anytime",
               )}
             </div>
 

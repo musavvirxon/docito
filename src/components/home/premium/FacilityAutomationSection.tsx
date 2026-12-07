@@ -69,7 +69,7 @@ export default function FacilityAutomationSection() {
 
         <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.25 }} className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button size="lg" className="rounded-full h-12 px-7 gap-2" onClick={() => { void trackMarketingEvent("home_automation_primary_click", { cta: "start_trial", section: "automation" }); navigate("/auth?mode=signup"); }}>
-            {t("automation.cta.primary", "Start free 14-day trial")}
+            {t("automation.cta.primary", "Start free 30-day trial")}
             <ArrowRight className="w-4 h-4" />
           </Button>
           <Button size="lg" variant="outline" className="rounded-full h-12 px-7 gap-2 border-2" onClick={() => { void trackMarketingEvent("home_automation_secondary_click", { cta: "explore_features", section: "automation" }); navigate("/features#features"); }}>

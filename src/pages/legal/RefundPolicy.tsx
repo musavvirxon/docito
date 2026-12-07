@@ -40,8 +40,8 @@ Docito is a technology platform that connects patients, doctors, and healthcare 
 ### 2.1 No refunds after a subscription payment is charged
 All paid subscriptions on Docito are **non-refundable** once charged, unless required by applicable law.
 
-### 2.2 14-day free trial before billing
-Docito provides a **14-day free trial period** (where offered) so users can evaluate the platform before payment.
+### 2.2 30-day free trial before billing
+Docito provides a **30-day free trial period** (where offered) so users can evaluate the platform before payment.
 
 During the free trial, users may cancel the subscription before the trial ends to avoid being charged.
 
@@ -103,7 +103,7 @@ Filing a chargeback does not automatically make a payment refundable.
 ## 8. How to Request a Refund
 
 ### If your issue is a Docito subscription
-- Cancel the subscription before the end of the 14-day free trial to avoid charges.
+- Cancel the subscription before the end of the 30-day free trial to avoid charges.
 - If you were already charged, your subscription remains active until the end of the paid term.
 - For billing questions, contact Docito support through the Help Center or legal/support contact details shown on the platform.
 
@@ -138,8 +138,8 @@ Docito — это технологическая платформа, котор�
 ### 2.1 Возврат после списания оплаты не производится
 Все платные подписки Docito **не подлежат возврату** после списания оплаты, кроме случаев, когда возврат обязателен по закону.
 
-### 2.2 Бесплатный пробный период 14 дней до списания
-Docito предоставляет **14-дневный бесплатный пробный период** (где применимо), чтобы пользователи могли оценить платформу до оплаты.
+### 2.2 Бесплатный пробный период 30 дней до списания
+Docito предоставляет **30-дневный бесплатный пробный период** (где применимо), чтобы пользователи могли оценить платформу до оплаты.
 
 В течение пробного периода пользователь может отменить подписку до окончания пробного периода, чтобы избежать списания.
 
@@ -201,7 +201,7 @@ Docito не предоставляет частичный/пропорциона
 ## 8. Как запросить возврат
 
 ### Если вопрос связан с подпиской Docito
-- Отмените подписку до окончания 14-дневного пробного периода, чтобы избежать списания.
+- Отмените подписку до окончания 30-дневного пробного периода, чтобы избежать списания.
 - Если списание уже произошло, подписка остается активной до конца оплаченного срока.
 - По вопросам биллинга обратитесь в поддержку Docito через Help Center или по указанным контактам.
 
@@ -236,8 +236,8 @@ Docito — bu bemorlar, shifokorlar va tibbiy muassasalarni (klinika, laboratori
 ### 2.1 Obuna uchun to‘lov yechilgandan keyin qaytarilmaydi
 Docito’dagi barcha pullik obunalar **to‘lov yechilgandan keyin qaytarilmaydi**, agar amaldagi qonunchilikda boshqacha talab qilinmagan bo‘lsa.
 
-### 2.2 To‘lovdan oldin 14 kunlik bepul sinov muddati
-Docito (tegishli hollarda) foydalanuvchilarga platformani to‘lovdan oldin baholash uchun **14 kunlik bepul sinov muddati** beradi.
+### 2.2 To‘lovdan oldin 30 kunlik bepul sinov muddati
+Docito (tegishli hollarda) foydalanuvchilarga platformani to‘lovdan oldin baholash uchun **30 kunlik bepul sinov muddati** beradi.
 
 Sinov muddati davomida foydalanuvchi obunani sinov tugashidan oldin bekor qilib, to‘lov yechilishini oldini olishi mumkin.
 
@@ -299,7 +299,7 @@ Chargeback yuborilishi avtomatik tarzda qaytarish huquqini bermaydi.
 ## 8. Qaytarishni qanday so‘rash kerak
 
 ### Muammo Docito obunasi bilan bog‘liq bo‘lsa
-- To‘lov yechilishini oldini olish uchun obunani 14 kunlik sinov muddati tugashidan oldin bekor qiling.
+- To‘lov yechilishini oldini olish uchun obunani 30 kunlik sinov muddati tugashidan oldin bekor qiling.
 - Agar to‘lov allaqachon yechilgan bo‘lsa, obuna pullik muddat oxirigacha faol qoladi.
 - Billing savollari uchun Docito yordam markazi yoki platformadagi support/legal kontaktlari orqali murojaat qiling.
 
@@ -334,8 +334,8 @@ Docito هي منصة تقنية تربط المرضى والأطباء والج�
 ### 2.1 لا يوجد استرداد بعد تحصيل رسوم الاشتراك
 جميع الاشتراكات المدفوعة في Docito **غير قابلة للاسترداد** بعد تحصيل الرسوم، إلا إذا كان القانون يلزم بخلاف ذلك.
 
-### 2.2 فترة تجريبية مجانية لمدة 14 يومًا قبل الفوترة
-يوفر Docito **فترة تجريبية مجانية لمدة 14 يومًا** (عند توفرها) حتى يتمكن المستخدم من تقييم المنصة قبل الدفع.
+### 2.2 فترة تجريبية مجانية لمدة 30 يومًا قبل الفوترة
+يوفر Docito **فترة تجريبية مجانية لمدة 30 يومًا** (عند توفرها) حتى يتمكن المستخدم من تقييم المنصة قبل الدفع.
 
 يمكن للمستخدم إلغاء الاشتراك خلال الفترة التجريبية قبل انتهائها لتجنب تحصيل الرسوم.
 
@@ -397,7 +397,7 @@ Docito هي منصة تقنية تربط المرضى والأطباء والج�
 ## 8. كيفية طلب الاسترداد
 
 ### إذا كانت المشكلة تتعلق باشتراك Docito
-- قم بإلغاء الاشتراك قبل نهاية الفترة التجريبية المجانية (14 يومًا) لتجنب تحصيل الرسوم.
+- قم بإلغاء الاشتراك قبل نهاية الفترة التجريبية المجانية (30 يومًا) لتجنب تحصيل الرسوم.
 - إذا تم تحصيل الرسوم بالفعل، يبقى الاشتراك نشطًا حتى نهاية الفترة المدفوعة.
 - للأسئلة المتعلقة بالفوترة، تواصل مع دعم Docito عبر مركز المساعدة أو بيانات الاتصال الظاهرة على المنصة.
 
@@ -432,8 +432,8 @@ Docito; hastaları, doktorları ve sağlık kuruluşlarını (klinikler, laborat
 ### 2.1 Abonelik ücreti tahsil edildikten sonra iade yoktur
 Docito’daki tüm ücretli abonelikler, yürürlükteki hukuk tarafından zorunlu tutulmadıkça, ücret tahsil edildikten sonra **iade edilmez**.
 
-### 2.2 Faturalandırmadan önce 14 günlük ücretsiz deneme
-Docito (sunulduğu yerlerde), kullanıcıların ödeme yapmadan önce platformu değerlendirebilmesi için **14 günlük ücretsiz deneme süresi** sunar.
+### 2.2 Faturalandırmadan önce 30 günlük ücretsiz deneme
+Docito (sunulduğu yerlerde), kullanıcıların ödeme yapmadan önce platformu değerlendirebilmesi için **30 günlük ücretsiz deneme süresi** sunar.
 
 Kullanıcılar, ücretlendirilmemek için deneme süresi bitmeden aboneliği iptal edebilir.
 
@@ -495,7 +495,7 @@ Chargeback başlatılması, ödemenin otomatik olarak iade edilebilir olduğu an
 ## 8. İade Nasıl Talep Edilir
 
 ### Sorununuz Docito aboneliği ile ilgiliyse
-- Ücret alınmasını önlemek için aboneliğinizi 14 günlük ücretsiz deneme süresi bitmeden iptal edin.
+- Ücret alınmasını önlemek için aboneliğinizi 30 günlük ücretsiz deneme süresi bitmeden iptal edin.
 - Zaten ücret tahsil edildiyse aboneliğiniz, ödenen dönem sonuna kadar aktif kalır.
 - Faturalandırma soruları için Yardım Merkezi veya platformda belirtilen yasal/destek iletişim bilgileri üzerinden Docito desteğe ulaşın.
 
@@ -530,8 +530,8 @@ Docito ist eine Technologieplattform, die Patient:innen, Ärzt:innen und Gesundh
 ### 2.1 Keine Rückerstattung nach Belastung einer Abonnementzahlung
 Alle kostenpflichtigen Docito-Abonnements sind nach Belastung **nicht erstattungsfähig**, sofern das anwendbare Recht nichts anderes vorschreibt.
 
-### 2.2 14-tägige kostenlose Testphase vor der Abrechnung
-Docito bietet (soweit verfügbar) eine **14-tägige kostenlose Testphase**, damit Nutzer:innen die Plattform vor einer Zahlung testen können.
+### 2.2 30-tägige kostenlose Testphase vor der Abrechnung
+Docito bietet (soweit verfügbar) eine **30-tägige kostenlose Testphase**, damit Nutzer:innen die Plattform vor einer Zahlung testen können.
 
 Während der Testphase kann das Abonnement vor Ablauf der Testphase gekündigt werden, um eine Belastung zu vermeiden.
 
@@ -593,7 +593,7 @@ Die Einleitung eines Chargebacks führt nicht automatisch zu einem Anspruch auf 
 ## 8. So beantragen Sie eine Rückerstattung
 
 ### Wenn Ihr Anliegen ein Docito-Abonnement betrifft
-- Kündigen Sie das Abonnement vor Ablauf der 14-tägigen kostenlosen Testphase, um eine Belastung zu vermeiden.
+- Kündigen Sie das Abonnement vor Ablauf der 30-tägigen kostenlosen Testphase, um eine Belastung zu vermeiden.
 - Wenn bereits belastet wurde, bleibt Ihr Abonnement bis zum Ende des bezahlten Zeitraums aktiv.
 - Bei Fragen zur Abrechnung wenden Sie sich über das Help Center oder die auf der Plattform angezeigten Legal-/Support-Kontaktdaten an den Docito-Support.
 
@@ -628,8 +628,8 @@ Docito es una plataforma tecnológica que conecta pacientes, médicos y entidade
 ### 2.1 No hay reembolso después de que se cobre una suscripción
 Todas las suscripciones pagadas en Docito **no son reembolsables** una vez cobradas, salvo que la ley aplicable exija lo contrario.
 
-### 2.2 Prueba gratuita de 14 días antes de la facturación
-Docito ofrece (cuando corresponda) un **período de prueba gratuito de 14 días** para que los usuarios evalúen la plataforma antes de pagar.
+### 2.2 Prueba gratuita de 30 días antes de la facturación
+Docito ofrece (cuando corresponda) un **período de prueba gratuito de 30 días** para que los usuarios evalúen la plataforma antes de pagar.
 
 Durante la prueba gratuita, los usuarios pueden cancelar la suscripción antes de que termine el período de prueba para evitar el cobro.
 
@@ -691,7 +691,7 @@ Presentar un contracargo no convierte automáticamente un pago en reembolsable.
 ## 8. Cómo solicitar un reembolso
 
 ### Si su problema es una suscripción de Docito
-- Cancele la suscripción antes de que finalice la prueba gratuita de 14 días para evitar cargos.
+- Cancele la suscripción antes de que finalice la prueba gratuita de 30 días para evitar cargos.
 - Si ya se le cobró, su suscripción permanecerá activa hasta el final del período pagado.
 - Para preguntas de facturación, contacte al soporte de Docito a través del Centro de ayuda o de los datos de contacto legales/soporte mostrados en la plataforma.
 
@@ -726,8 +726,8 @@ O Docito é uma plataforma tecnológica que conecta pacientes, médicos e entida
 ### 2.1 Não há reembolso após a cobrança da assinatura
 Todas as assinaturas pagas no Docito **não são reembolsáveis** após a cobrança, salvo se a legislação aplicável exigir o contrário.
 
-### 2.2 Teste gratuito de 14 dias antes da cobrança
-O Docito oferece (quando aplicável) um **período de teste gratuito de 14 dias** para que os usuários possam avaliar a plataforma antes do pagamento.
+### 2.2 Teste gratuito de 30 dias antes da cobrança
+O Docito oferece (quando aplicável) um **período de teste gratuito de 30 dias** para que os usuários possam avaliar a plataforma antes do pagamento.
 
 Durante o teste gratuito, os usuários podem cancelar a assinatura antes do fim do período de teste para evitar cobrança.
 
@@ -789,7 +789,7 @@ Abrir um chargeback não torna automaticamente um pagamento reembolsável.
 ## 8. Como solicitar um reembolso
 
 ### Se o seu problema for uma assinatura do Docito
-- Cancele a assinatura antes do fim do teste gratuito de 14 dias para evitar cobrança.
+- Cancele a assinatura antes do fim do teste gratuito de 30 dias para evitar cobrança.
 - Se a cobrança já ocorreu, sua assinatura permanecerá ativa até o final do período pago.
 - Para dúvidas de faturamento, contate o suporte do Docito pelo Centro de Ajuda ou pelos contatos jurídicos/suporte exibidos na plataforma.
 
@@ -824,8 +824,8 @@ Docitoは、患者、医師、および医療機関（クリニック、検査�
 ### 2.1 サブスクリプション料金の請求後は返金不可
 Docito上の有料サブスクリプションは、適用法で別途定めがある場合を除き、**請求完了後は返金不可**です。
 
-### 2.2 課金前の14日間無料トライアル
-Docitoでは（提供される場合）、ユーザーが支払い前にプラットフォームを評価できるよう、**14日間の無料トライアル期間**を提供します。
+### 2.2 課金前の30日間無料トライアル
+Docitoでは（提供される場合）、ユーザーが支払い前にプラットフォームを評価できるよう、**30日間の無料トライアル期間**を提供します。
 
 無料トライアル期間中は、トライアル終了前にサブスクリプションを解約することで、課金を回避できます。
 
@@ -887,7 +887,7 @@ Docitoの遠隔医療／ライブ相談に該当しない予約またはサー�
 ## 8. 返金の申請方法
 
 ### 問題がDocitoサブスクリプションに関する場合
-- 課金を回避するには、14日間の無料トライアル終了前にサブスクリプションを解約してください。
+- 課金を回避するには、30日間の無料トライアル終了前にサブスクリプションを解約してください。
 - すでに課金されている場合、サブスクリプションは支払い済み期間の終了まで有効です。
 - 請求に関するお問い合わせは、ヘルプセンターまたはプラットフォーム上の法務／サポート連絡先からDocitoサポートへご連絡ください。
 
@@ -922,8 +922,8 @@ Docito는 환자, 의사 및 의료기관(클리닉, 검사실, 영상센터, �
 ### 2.1 구독 결제 청구 후 환불 불가
 Docito의 모든 유료 구독은 관련 법령에서 달리 요구하지 않는 한, 결제가 청구된 이후에는 **환불되지 않습니다**.
 
-### 2.2 결제 전 14일 무료 체험
-Docito는(제공되는 경우) 사용자가 결제 전에 플랫폼을 평가할 수 있도록 **14일 무료 체험 기간**을 제공합니다.
+### 2.2 결제 전 30일 무료 체험
+Docito는(제공되는 경우) 사용자가 결제 전에 플랫폼을 평가할 수 있도록 **30일 무료 체험 기간**을 제공합니다.
 
 무료 체험 기간 중에는 체험 종료 전에 구독을 취소하여 청구를 피할 수 있습니다.
 
@@ -985,7 +985,7 @@ Docito 원격의료/라이브 상담이 아닌 모든 예약 또는 서비스(�
 ## 8. 환불 요청 방법
 
 ### Docito 구독 관련 문제인 경우
-- 청구를 피하려면 14일 무료 체험 종료 전에 구독을 취소하세요.
+- 청구를 피하려면 30일 무료 체험 종료 전에 구독을 취소하세요.
 - 이미 청구되었다면 구독은 결제한 기간 종료 시점까지 활성 상태로 유지됩니다.
 - 청구 관련 문의는 도움말 센터 또는 플랫폼에 표시된 법무/지원 연락처를 통해 Docito 지원팀에 문의하세요.
 
@@ -1020,8 +1020,8 @@ Docito 是一个连接患者、医生和医疗机构（诊所、实验室、影�
 ### 2.1 订阅费用扣款后不退款
 除非适用法律另有强制规定，Docito 上所有付费订阅在扣款后均**不予退款**。
 
-### 2.2 扣费前提供 14 天免费试用
-Docito（如适用）提供**14 天免费试用期**，以便用户在付费前评估平台。
+### 2.2 扣费前提供 30 天免费试用
+Docito（如适用）提供**30 天免费试用期**，以便用户在付费前评估平台。
 
 在免费试用期间，用户可在试用结束前取消订阅，以避免被扣费。
 
@@ -1083,7 +1083,7 @@ Docito（如适用）提供**14 天免费试用期**，以便用户在付费前�
 ## 8. 如何申请退款
 
 ### 如果问题与 Docito 订阅有关
-- 请在 14 天免费试用结束前取消订阅，以避免扣费。
+- 请在 30 天免费试用结束前取消订阅，以避免扣费。
 - 如果已经扣费，您的订阅将保持有效直至已付费周期结束。
 - 如有账单问题，请通过帮助中心或平台显示的法务/支持联系方式联系 Docito 支持团队。
 
