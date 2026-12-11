@@ -2,10 +2,10 @@
   "pharmacyPage": {
     "hero": {
       "kicker": "面向现代药房",
-      "headlineLine1": "现代药房的",
-      "headlineLine2": "数字化",
-      "headlineLine3": "核心支撑",
-      "subheadline": "在一个安全平台内管理处方、库存、支付、配送以及医生集成——一站式完成。",
+      "headlineLine1": "Docito",
+      "headlineLine2": "药房库存管理",
+      "headlineLine3": "软件",
+      "subheadline": "使用 Docito 药房库存管理软件跟踪药品库存、低库存和有效期提醒，并管理处方。",
       "primaryCta": "注册药房",
       "secondaryCta": "申请演示"
     },
@@ -24,7 +24,7 @@
         },
         "inventory": {
           "title": "库存与存货控制",
-          "description": "实时库存、到期提醒与供应商洞察，一屏掌握。"
+          "description": "跟踪药品数量、价格和库存价值。筛选低库存、缺货、即将到期和已过期药品，补货前核查有效期。"
         },
         "delivery": {
           "title": "线上订单与配送",

@@ -148,9 +148,9 @@ export default function PharmacyLandingPage() {
   if (!ready) return null;
 
   const features = [
+    { icon: Package, title: t("pharmacyPage.features.items.inventory.title"), description: t("pharmacyPage.features.items.inventory.description") },
     { icon: FileText, title: t("pharmacyPage.features.items.erx.title"), description: t("pharmacyPage.features.items.erx.description") },
     { icon: RefreshCw, title: t("pharmacyPage.features.items.refills.title"), description: t("pharmacyPage.features.items.refills.description") },
-    { icon: Package, title: t("pharmacyPage.features.items.inventory.title"), description: t("pharmacyPage.features.items.inventory.description") },
     { icon: Truck, title: t("pharmacyPage.features.items.delivery.title"), description: t("pharmacyPage.features.items.delivery.description") },
     { icon: CreditCard, title: t("pharmacyPage.features.items.payments.title"), description: t("pharmacyPage.features.items.payments.description") },
     { icon: Users, title: t("pharmacyPage.features.items.profiles.title"), description: t("pharmacyPage.features.items.profiles.description") },
@@ -193,13 +193,12 @@ export default function PharmacyLandingPage() {
   return (
     <>
       <SEOHead
-        title="Pharmacy Management Software | Digital Pharmacy Platform | Docito"
+        title={`${t("pharmacyPage.hero.headlineLine2")} ${t("pharmacyPage.hero.headlineLine3")} | Docito`}
         description={t("pharmacyPage.hero.subheadline")}
         structuredData={{
           '@context': 'https://schema.org', '@type': 'SoftwareApplication',
           name: 'Docito for Pharmacies', applicationCategory: 'HealthApplication', operatingSystem: 'Web',
           description: t("pharmacyPage.hero.subheadline"),
-          offers: { '@type': 'Offer', category: 'Subscription' },
         }}
       />
 
@@ -242,7 +241,7 @@ export default function PharmacyLandingPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-8 leading-[0.95]"
+              className="text-4xl sm:text-5xl md:text-6xl font-bold mb-8 leading-tight"
             >
               <span className="text-foreground">{t("pharmacyPage.hero.headlineLine1")}</span>
               <br />

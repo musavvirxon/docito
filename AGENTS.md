@@ -23,3 +23,4 @@
 # Public metadata
 
 - Public pages use SEOHead for route-aware social URLs; the static head omits og:url so shared fallbacks cannot misidentify non-home pages.
+- Mark route-overridden static metadata with Helmet's data-rh attribute so client navigation replaces fallbacks instead of creating conflicting descriptions and social tags.

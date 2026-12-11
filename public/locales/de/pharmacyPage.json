@@ -2,10 +2,10 @@
   "pharmacyPage": {
     "hero": {
       "kicker": "Für moderne Apotheken",
-      "headlineLine1": "Das digitale",
-      "headlineLine2": "Rückgrat für",
-      "headlineLine3": "moderne Apotheken",
-      "subheadline": "Verwalten Sie Rezepte, Bestand, Zahlungen, Lieferungen und Arzt-Integrationen — alles über eine sichere Plattform.",
+      "headlineLine1": "Docito",
+      "headlineLine2": "Apotheken-Lagerverwaltung",
+      "headlineLine3": "mit Docito",
+      "subheadline": "Verfolgen Sie Medikamentenbestände, Warnungen bei niedrigen Beständen und Verfallsdaten und verwalten Sie Rezepte mit Docito.",
       "primaryCta": "Apotheke registrieren",
       "secondaryCta": "Demo anfragen"
     },
@@ -24,7 +24,7 @@
         },
         "inventory": {
           "title": "Bestands- & Lagerverwaltung",
-          "description": "Echtzeit-Bestände, Ablaufwarnungen und Lieferanten-Insights auf einen Blick."
+          "description": "Überwachen Sie Mengen, Preise und Lagerwert. Filtern Sie niedrige und leere Bestände sowie bald ablaufende und abgelaufene Medikamente und prüfen Sie Verfallsdaten vor der Nachbestellung."
         },
         "delivery": {
           "title": "Online-Bestellungen & Lieferung",

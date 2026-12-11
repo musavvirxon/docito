@@ -2,10 +2,10 @@
   "pharmacyPage": {
     "hero": {
       "kicker": "Modern Eczaneler İçin",
-      "headlineLine1": "Modern Eczaneler",
-      "headlineLine2": "için Dijital",
-      "headlineLine3": "Omurga",
-      "subheadline": "Reçeteler, stok, ödemeler, teslimatlar ve doktor entegrasyonlarını — hepsini tek bir güvenli platformdan yönetin.",
+      "headlineLine1": "Docito",
+      "headlineLine2": "Eczane Stok Yönetimi",
+      "headlineLine3": "Yazılımı",
+      "subheadline": "Docito eczane stok yönetimi yazılımıyla ilaç stoklarını, düşük stok ve son kullanma uyarılarını takip edin ve reçeteleri yönetin.",
       "primaryCta": "Eczanenizi Kaydedin",
       "secondaryCta": "Demo Talep Et"
     },
@@ -24,7 +24,7 @@
         },
         "inventory": {
           "title": "Stok & Envanter Kontrolü",
-          "description": "Gerçek zamanlı stok seviyeleri, son kullanma uyarıları ve tedarikçi içgörüleri tek görünümde."
+          "description": "İlaç miktarlarını, fiyatlarını ve stok değerini izleyin. Azalan, tükenen, son kullanma tarihi yaklaşan ve geçmiş ilaçları filtreleyin ve stok yenilemeden önce tarihleri kontrol edin."
         },
         "delivery": {
           "title": "Online Sipariş & Teslimat",

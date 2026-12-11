@@ -2,10 +2,10 @@
   "pharmacyPage": {
     "hero": {
       "kicker": "For Modern Pharmacies",
-      "headlineLine1": "The Digital",
-      "headlineLine2": "Backbone for",
-      "headlineLine3": "Modern Pharmacies",
-      "subheadline": "Manage prescriptions, inventory, payments, deliveries, and doctor integrations — all from one secure platform.",
+      "headlineLine1": "Docito",
+      "headlineLine2": "Pharmacy Inventory Management",
+      "headlineLine3": "Software",
+      "subheadline": "Track medicine stock, monitor low-stock and expiry alerts, and manage prescriptions with Docito pharmacy inventory management software.",
       "primaryCta": "Register Your Pharmacy",
       "secondaryCta": "Request a Demo"
     },
@@ -24,7 +24,7 @@
         },
         "inventory": {
           "title": "Inventory & Stock Control",
-          "description": "Real-time stock levels, expiry alerts, and supplier insights in one view."
+          "description": "Track medication quantities, prices and stock value. Filter low-stock, out-of-stock, expiring and expired medicines, and review expiry dates before replenishing stock."
         },
         "delivery": {
           "title": "Online Orders & Delivery",

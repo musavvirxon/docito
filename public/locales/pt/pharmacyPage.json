@@ -2,10 +2,10 @@
   "pharmacyPage": {
     "hero": {
       "kicker": "Para farmácias modernas",
-      "headlineLine1": "A espinha",
-      "headlineLine2": "dorsal digital",
-      "headlineLine3": "das farmácias modernas",
-      "subheadline": "Gerencie prescrições, estoque, pagamentos, entregas e integrações com médicos — tudo em uma plataforma segura.",
+      "headlineLine1": "Docito",
+      "headlineLine2": "Gestão de estoque de farmácias",
+      "headlineLine3": "com Docito",
+      "subheadline": "Acompanhe o estoque de medicamentos, alertas de estoque baixo e validade e gerencie prescrições com o software de farmácia Docito.",
       "primaryCta": "Cadastrar minha farmácia",
       "secondaryCta": "Solicitar demo"
     },
@@ -24,7 +24,7 @@
         },
         "inventory": {
           "title": "Inventário e controle de estoque",
-          "description": "Estoque em tempo real, alertas de validade e insights de fornecedores em uma única visão."
+          "description": "Controle quantidades, preços e valor do estoque. Filtre medicamentos com estoque baixo, esgotados, próximos do vencimento e vencidos e confira as datas antes de repor."
         },
         "delivery": {
           "title": "Pedidos online e entrega",

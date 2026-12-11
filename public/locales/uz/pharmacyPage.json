@@ -2,10 +2,10 @@
   "pharmacyPage": {
     "hero": {
       "kicker": "Zamonaviy dorixonalar uchun",
-      "headlineLine1": "Zamonaviy dorixonalar",
-      "headlineLine2": "uchun raqamli",
-      "headlineLine3": "tayanch",
-      "subheadline": "Retseptlar, ombor, to‘lovlar, yetkazib berish va shifokor integratsiyalarini — barchasini bitta xavfsiz platformada boshqaring.",
+      "headlineLine1": "Docito",
+      "headlineLine2": "Dorixona zaxiralarini boshqarish",
+      "headlineLine3": "dasturi",
+      "subheadline": "Docito dorixona dasturida dori qoldiqlarini, kam zaxira va yaroqlilik muddati ogohlantirishlarini kuzating hamda retseptlarni boshqaring.",
       "primaryCta": "Dorixonani ro‘yxatdan o‘tkazish",
       "secondaryCta": "Demo so‘rash"
     },
@@ -24,7 +24,7 @@
         },
         "inventory": {
           "title": "Ombor va zaxira nazorati",
-          "description": "Real vaqt zaxiralar, yaroqlilik muddati ogohlantirishlari va yetkazib beruvchi tahlillari — barchasi bir oynada."
+          "description": "Dori miqdori, narxi va zaxira qiymatini kuzating. Kam qolgan, tugagan, muddati yaqinlashgan va muddati o‘tgan dorilarni saralang hamda zaxirani to‘ldirishdan oldin muddatlarni tekshiring."
         },
         "delivery": {
           "title": "Onlayn buyurtma va yetkazib berish",

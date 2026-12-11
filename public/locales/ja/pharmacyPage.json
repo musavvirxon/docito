@@ -2,10 +2,10 @@
   "pharmacyPage": {
     "hero": {
       "kicker": "現代の薬局のために",
-      "headlineLine1": "現代の薬局を支える",
-      "headlineLine2": "デジタル",
-      "headlineLine3": "バックボーン",
-      "subheadline": "処方箋、在庫、決済、配送、医師連携まで—すべてを一つの安全なプラットフォームで管理できます。",
+      "headlineLine1": "Docito",
+      "headlineLine2": "薬局の在庫管理",
+      "headlineLine3": "ソフトウェア",
+      "subheadline": "Docitoの薬局在庫管理ソフトウェアで医薬品の在庫、在庫不足と使用期限のアラートを確認し、処方箋を管理できます。",
       "primaryCta": "薬局を登録する",
       "secondaryCta": "デモを依頼"
     },
@@ -24,7 +24,7 @@
         },
         "inventory": {
           "title": "在庫・ストック管理",
-          "description": "リアルタイム在庫、期限アラート、仕入れ先のインサイトを一画面で確認。"
+          "description": "医薬品の数量、価格、在庫価値を確認。在庫不足、在庫切れ、期限間近、期限切れの医薬品を絞り込み、補充前に期限を確認できます。"
         },
         "delivery": {
           "title": "オンライン注文と配送",

@@ -2,10 +2,10 @@
   "pharmacyPage": {
     "hero": {
       "kicker": "Para farmacias modernas",
-      "headlineLine1": "La columna",
-      "headlineLine2": "digital vertebral",
-      "headlineLine3": "de las farmacias modernas",
-      "subheadline": "Gestiona recetas, inventario, pagos, entregas e integraciones con médicos — todo desde una plataforma segura.",
+      "headlineLine1": "Docito",
+      "headlineLine2": "Gestión de inventario de farmacias",
+      "headlineLine3": "con Docito",
+      "subheadline": "Controla el stock de medicamentos, las alertas de existencias bajas y caducidad, y gestiona recetas con el software de farmacia Docito.",
       "primaryCta": "Registrar mi farmacia",
       "secondaryCta": "Solicitar demo"
     },
@@ -24,7 +24,7 @@
         },
         "inventory": {
           "title": "Inventario y control de stock",
-          "description": "Stock en tiempo real, alertas de caducidad e información de proveedores en una sola vista."
+          "description": "Controla cantidades, precios y valor del inventario. Filtra medicamentos con pocas existencias, agotados, próximos a caducar y caducados, y revisa las fechas antes de reponer."
         },
         "delivery": {
           "title": "Pedidos online y entrega",

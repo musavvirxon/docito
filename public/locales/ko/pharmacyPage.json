@@ -2,10 +2,10 @@
   "pharmacyPage": {
     "hero": {
       "kicker": "현대 약국을 위한",
-      "headlineLine1": "현대 약국을 위한",
-      "headlineLine2": "디지털",
-      "headlineLine3": "핵심 기반",
-      "subheadline": "처방전, 재고, 결제, 배송, 의사 연동까지 — 하나의 안전한 플랫폼에서 모두 관리하세요.",
+      "headlineLine1": "Docito",
+      "headlineLine2": "약국 재고 관리",
+      "headlineLine3": "소프트웨어",
+      "subheadline": "Docito 약국 재고 관리 소프트웨어로 의약품 재고, 재고 부족 및 유효기간 알림을 확인하고 처방전을 관리하세요.",
       "primaryCta": "약국 등록하기",
       "secondaryCta": "데모 요청"
     },
@@ -24,7 +24,7 @@
         },
         "inventory": {
           "title": "재고 및 입출고 관리",
-          "description": "실시간 재고, 유효기간 알림, 공급업체 인사이트를 한 화면에서 확인."
+          "description": "의약품 수량, 가격, 재고 가치를 확인하세요. 재고 부족, 품절, 유효기간 임박 및 만료 의약품을 필터링하고 보충 전에 유효기간을 검토하세요."
         },
         "delivery": {
           "title": "온라인 주문 및 배송",
