@@ -48,6 +48,6 @@
 
 # Search traffic follow-through
 
-- [ ] Focus pharmacy page search metadata and visible copy on stock management and expiry monitoring
-- [ ] Verify pharmacy content, signup link, and corrected homepage trial offer
-- [ ] Publish the saved trial correction and pharmacy updates after security checks
+- [x] Focus pharmacy page search metadata and visible copy on stock management and expiry monitoring in all eleven languages
+- [x] Verify unique pharmacy metadata, desktop/mobile signup links, and corrected homepage trial offer
+- [x] Request publication after the quick security check; deployment completion is not yet verified
