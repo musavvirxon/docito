@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Loader2, User, Stethoscope, Building2, Pill, FlaskConical, Scan } from "lucide-react";
+import { Loader2, User, Stethoscope, Building2, Pill, FlaskConical, Scan, Eye, EyeOff } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -81,10 +81,12 @@ const Auth = () => {
   // Sign In Form
   const [signInEmail, setSignInEmail] = useState("");
   const [signInPassword, setSignInPassword] = useState("");
+  const [showSignInPassword, setShowSignInPassword] = useState(false);
 
   // Sign Up Form
   const [signUpEmail, setSignUpEmail] = useState("");
   const [signUpPassword, setSignUpPassword] = useState("");
+  const [showSignUpPassword, setShowSignUpPassword] = useState(false);
   const [signUpFullName, setSignUpFullName] = useState("");
   const [signUpRole, setSignUpRole] = useState<string>("patient");
 
@@ -281,14 +283,29 @@ const Auth = () => {
                         {t("auth.forgot.link", "Forgot password?")}
                       </Button>
                     </div>
-                    <Input
-                      id="signin-password"
-                      type="password"
-                      placeholder={t("auth.signIn.passwordPlaceholder")}
-                      value={signInPassword}
-                      onChange={(e) => setSignInPassword(e.target.value)}
-                      required
-                    />
+                    <div className="relative">
+                      <Input
+                        id="signin-password"
+                        type={showSignInPassword ? "text" : "password"}
+                        className="pe-12"
+                        placeholder={t("auth.signIn.passwordPlaceholder")}
+                        value={signInPassword}
+                        onChange={(e) => setSignInPassword(e.target.value)}
+                        required
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="absolute end-0 top-0 h-full w-10 text-muted-foreground hover:text-foreground"
+                        aria-label={t(showSignInPassword ? "auth.passwordVisibility.hide" : "auth.passwordVisibility.show")}
+                        aria-pressed={showSignInPassword}
+                        aria-controls="signin-password"
+                        onClick={() => setShowSignInPassword((visible) => !visible)}
+                      >
+                        {showSignInPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
+                      </Button>
+                    </div>
                   </div>
                   <Button type="submit" className="w-full" disabled={loading || authLoading}>
                     {loading || authLoading ? (
@@ -383,14 +400,29 @@ const Auth = () => {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="signup-password">{t("auth.signUp.password")}</Label>
-                    <Input
-                      id="signup-password"
-                      type="password"
-                      placeholder={t("auth.signUp.passwordPlaceholder")}
-                      value={signUpPassword}
-                      onChange={(e) => setSignUpPassword(e.target.value)}
-                      required
-                    />
+                    <div className="relative">
+                      <Input
+                        id="signup-password"
+                        type={showSignUpPassword ? "text" : "password"}
+                        className="pe-12"
+                        placeholder={t("auth.signUp.passwordPlaceholder")}
+                        value={signUpPassword}
+                        onChange={(e) => setSignUpPassword(e.target.value)}
+                        required
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="absolute end-0 top-0 h-full w-10 text-muted-foreground hover:text-foreground"
+                        aria-label={t(showSignUpPassword ? "auth.passwordVisibility.hide" : "auth.passwordVisibility.show")}
+                        aria-pressed={showSignUpPassword}
+                        aria-controls="signup-password"
+                        onClick={() => setShowSignUpPassword((visible) => !visible)}
+                      >
+                        {showSignUpPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
+                      </Button>
+                    </div>
                   </div>
                   <Button type="submit" className="w-full" disabled={loading || authLoading}>
                     {loading || authLoading ? (
