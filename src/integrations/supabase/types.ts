@@ -12822,6 +12822,23 @@ export type Database = {
           user_id: string
         }[]
       }
+      search_clinic_patients: {
+        Args: {
+          p_limit?: number
+          p_offset?: number
+          p_practice_id: string
+          p_query?: string
+        }
+        Returns: {
+          email: string
+          full_name: string
+          id: string
+          last_visit: string
+          phone: string
+          source: string
+          status: string
+        }[]
+      }
       send_notification_to_user:
         | {
             Args: {
