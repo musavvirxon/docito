@@ -2464,11 +2464,18 @@
       "subtitle": "View and manage patient information",
       "refresh": "Refresh",
       "addPatient": "Add Patient",
-      "searchPlaceholder": "Search patients...",
+      "searchPlaceholder": "Buscar nombre, correo, teléfono o ID…",
       "directory": "Patient Directory",
       "noMatch": "No patients match your search",
       "noPatients": "No patients found",
-      "lastVisit": "Last visit"
+      "lastVisit": "Last visit",
+      "searchPrivacy": "Solo se muestran registros de esta clínica a los que tienes acceso.",
+      "searching": "Buscando…",
+      "searchError": "Búsqueda no disponible. Revisa tus permisos o vuelve a intentarlo.",
+      "accessDenied": "No tienes permiso para buscar pacientes de esta clínica.",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "page": "Página {{page}}"
     },
     "analytics": {
       "title": "Analytics",

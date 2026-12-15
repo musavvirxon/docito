@@ -3163,11 +3163,18 @@
       "subtitle": "View and manage patient information",
       "refresh": "Refresh",
       "addPatient": "Add Patient",
-      "searchPlaceholder": "Search patients...",
+      "searchPlaceholder": "Search name, email, phone or record ID…",
       "directory": "Patient Directory",
       "noMatch": "No patients match your search",
       "noPatients": "No patients found",
-      "lastVisit": "Last visit"
+      "lastVisit": "Last visit",
+      "searchPrivacy": "Only records you are authorized to access in this clinic are shown.",
+      "searching": "Searching…",
+      "searchError": "Patient search is unavailable. Check your access or try again.",
+      "accessDenied": "You do not have permission to search this clinic’s patients.",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{page}}"
     },
     "analytics": {
       "title": "Analytics",

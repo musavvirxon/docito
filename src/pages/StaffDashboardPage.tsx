@@ -56,9 +56,16 @@ function toCentsFromMajor(v: unknown): number {
 
 export default function StaffDashboardPage() {
   const { t } = useTranslation('dashboard');
-  const { user } = useAuth();
+  const { user, loading: authLoading, bootstrapped } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (authLoading || !bootstrapped || user) return;
+    const language = location.pathname.match(/^\/([a-z]{2})(?:\/|$)/)?.[1];
+    const authPath = language ? `/${language}/auth` : '/auth';
+    navigate(`${authPath}?returnTo=${encodeURIComponent(location.pathname + location.search)}`, { replace: true });
+  }, [authLoading, bootstrapped, user, location.pathname, location.search, navigate]);
 
   const {
     permissions,
@@ -376,8 +383,8 @@ export default function StaffDashboardPage() {
 
         <TabsContent value="patients" className="mt-6">
           <PatientListSection
-            patients={recentPatients}
-            onRefresh={() => void refresh()}
+            key={practice.id}
+            clinicId={practice.id}
             canManagePatients={Boolean(permissions.can_manage_patients)}
           />
         </TabsContent>

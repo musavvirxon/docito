@@ -2430,11 +2430,18 @@
       "subtitle": "View and manage patient information",
       "refresh": "Refresh",
       "addPatient": "Add Patient",
-      "searchPlaceholder": "Search patients...",
+      "searchPlaceholder": "이름, 이메일, 전화번호 또는 기록 ID 검색…",
       "directory": "Patient Directory",
       "noMatch": "No patients match your search",
       "noPatients": "No patients found",
-      "lastVisit": "Last visit"
+      "lastVisit": "Last visit",
+      "searchPrivacy": "이 클리닉에서 접근이 허용된 기록만 표시됩니다.",
+      "searching": "검색 중…",
+      "searchError": "검색할 수 없습니다. 권한을 확인하거나 다시 시도하세요.",
+      "accessDenied": "이 클리닉의 환자를 검색할 권한이 없습니다.",
+      "previous": "이전",
+      "next": "다음",
+      "page": "{{page}}페이지"
     },
     "analytics": {
       "title": "Analytics",

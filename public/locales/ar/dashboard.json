@@ -2406,11 +2406,18 @@
       "subtitle": "View and manage patient information",
       "refresh": "Refresh",
       "addPatient": "Add Patient",
-      "searchPlaceholder": "Search patients...",
+      "searchPlaceholder": "ابحث بالاسم أو البريد أو الهاتف أو معرّف السجل…",
       "directory": "Patient Directory",
       "noMatch": "No patients match your search",
       "noPatients": "No patients found",
-      "lastVisit": "Last visit"
+      "lastVisit": "Last visit",
+      "searchPrivacy": "تظهر فقط سجلات هذه العيادة المصرّح لك بالوصول إليها.",
+      "searching": "جارٍ البحث…",
+      "searchError": "البحث غير متاح. تحقق من صلاحياتك أو حاول مجدداً.",
+      "accessDenied": "ليس لديك إذن للبحث عن مرضى هذه العيادة.",
+      "previous": "السابق",
+      "next": "التالي",
+      "page": "الصفحة {{page}}"
     },
     "analytics": {
       "title": "Analytics",

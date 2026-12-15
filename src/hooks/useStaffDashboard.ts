@@ -238,45 +238,11 @@ export const useStaffDashboard = () => {
 
   const fetchRecentPatients = useCallback(async (pid: string) => {
     try {
-      const { data, error } = await supabase
-        .from("appointments")
-        .select(
-          `
-          patient_id,
-          appointment_date,
-          profiles!appointments_patient_id_fkey (
-            user_id,
-            full_name,
-            email,
-            phone
-          )
-        `,
-        )
-        .eq("practice_id", pid)
-        .order("appointment_date", { ascending: false })
-        .limit(20);
-
+      const { data, error } = await supabase.rpc("search_clinic_patients", {
+        p_practice_id: pid, p_query: "", p_limit: 10, p_offset: 0,
+      });
       if (error) throw error;
-
-      const map = new Map<string, StaffPatient>();
-      for (const row of data || []) {
-        const p = (row as any).profiles;
-        const userId = p?.user_id ?? (row as any).patient_id;
-        if (!userId) continue;
-
-        if (!map.has(userId)) {
-          map.set(userId, {
-            id: userId,
-            full_name: p?.full_name || "Unknown",
-            email: p?.email,
-            phone: p?.phone,
-            last_visit: (row as any).appointment_date,
-            status: "active",
-          });
-        }
-      }
-
-      return Array.from(map.values());
+      return (data || []) as StaffPatient[];
     } catch (err: any) {
       console.error("Error fetching recent patients:", err);
       return [];
@@ -348,7 +314,7 @@ export const useStaffDashboard = () => {
         fetchPractice(practiceId),
         fetchTodaysAppointments(practiceId),
         fetchUpcomingAppointments(practiceId),
-        fetchRecentPatients(practiceId),
+        resolvedPermissions?.can_manage_patients ? fetchRecentPatients(practiceId) : Promise.resolve([]),
         fetchRecentPayments(practiceId),
       ]);
 

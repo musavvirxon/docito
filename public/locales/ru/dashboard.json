@@ -3208,11 +3208,18 @@
       "subtitle": "View and manage patient information",
       "refresh": "Refresh",
       "addPatient": "Add Patient",
-      "searchPlaceholder": "Search patients...",
+      "searchPlaceholder": "Имя, email, телефон или ID записи…",
       "directory": "Patient Directory",
       "noMatch": "No patients match your search",
       "noPatients": "No patients found",
-      "lastVisit": "Last visit"
+      "lastVisit": "Last visit",
+      "searchPrivacy": "Показаны только записи этой клиники, к которым у вас есть доступ.",
+      "searching": "Поиск…",
+      "searchError": "Поиск недоступен. Проверьте права доступа или повторите попытку.",
+      "accessDenied": "У вас нет права искать пациентов этой клиники.",
+      "previous": "Назад",
+      "next": "Далее",
+      "page": "Страница {{page}}"
     },
     "analytics": {
       "title": "Analytics",

@@ -24,3 +24,8 @@
 
 - Public pages use SEOHead for route-aware social URLs; the static head omits og:url so shared fallbacks cannot misidentify non-home pages.
 - Mark route-overridden static metadata with Helmet's data-rh attribute so client navigation replaces fallbacks instead of creating conflicting descriptions and social tags.
+
+# Clinic patient search
+
+- Staff patient lists use search_clinic_patients with an explicit clinic; server checks active patient-management permission and returns allowlisted contact fields, while manual records retain RLS.
+- Keep patient search terms out of URL parameters and persistent storage, and key transient queries by user and clinic to avoid sharing sensitive results across accounts or clinics.

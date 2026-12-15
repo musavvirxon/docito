@@ -3345,11 +3345,18 @@
       "subtitle": "View and manage patient information",
       "refresh": "Refresh",
       "addPatient": "Add Patient",
-      "searchPlaceholder": "Search patients...",
+      "searchPlaceholder": "Ism, email, telefon yoki yozuv ID…",
       "directory": "Patient Directory",
       "noMatch": "No patients match your search",
       "noPatients": "No patients found",
-      "lastVisit": "Last visit"
+      "lastVisit": "Last visit",
+      "searchPrivacy": "Faqat ushbu klinikada sizga ruxsat berilgan yozuvlar ko‘rsatiladi.",
+      "searching": "Qidirilmoqda…",
+      "searchError": "Qidiruv mavjud emas. Ruxsatlarni tekshiring yoki qayta urinib ko‘ring.",
+      "accessDenied": "Ushbu klinika bemorlarini qidirishga ruxsatingiz yo‘q.",
+      "previous": "Oldingi",
+      "next": "Keyingi",
+      "page": "{{page}}-sahifa"
     },
     "analytics": {
       "title": "Analytics",

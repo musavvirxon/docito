@@ -2430,11 +2430,18 @@
       "subtitle": "View and manage patient information",
       "refresh": "Refresh",
       "addPatient": "Add Patient",
-      "searchPlaceholder": "Search patients...",
+      "searchPlaceholder": "搜索姓名、邮箱、电话或记录ID…",
       "directory": "Patient Directory",
       "noMatch": "No patients match your search",
       "noPatients": "No patients found",
-      "lastVisit": "Last visit"
+      "lastVisit": "Last visit",
+      "searchPrivacy": "仅显示您获准访问的本诊所记录。",
+      "searching": "搜索中…",
+      "searchError": "搜索不可用。请检查权限或重试。",
+      "accessDenied": "您无权搜索本诊所的患者。",
+      "previous": "上一页",
+      "next": "下一页",
+      "page": "第{{page}}页"
     },
     "analytics": {
       "title": "Analytics",

@@ -2294,11 +2294,18 @@
       "subtitle": "View and manage patient information",
       "refresh": "Refresh",
       "addPatient": "Add Patient",
-      "searchPlaceholder": "Search patients...",
+      "searchPlaceholder": "Name, E-Mail, Telefon oder Datensatz-ID suchen…",
       "directory": "Patient Directory",
       "noMatch": "No patients match your search",
       "noPatients": "No patients found",
-      "lastVisit": "Last visit"
+      "lastVisit": "Last visit",
+      "searchPrivacy": "Nur Datensätze dieser Klinik, auf die Sie zugreifen dürfen, werden angezeigt.",
+      "searching": "Suche läuft…",
+      "searchError": "Patientensuche nicht verfügbar. Prüfen Sie Ihre Berechtigungen oder versuchen Sie es erneut.",
+      "accessDenied": "Sie dürfen die Patienten dieser Klinik nicht durchsuchen.",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "page": "Seite {{page}}"
     },
     "analytics": {
       "title": "Analytics",

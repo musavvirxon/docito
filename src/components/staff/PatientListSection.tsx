@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -6,31 +5,25 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { 
   Users, Search, Phone, Mail, Calendar, UserPlus, 
-  ChevronRight, RefreshCw 
+  RefreshCw, Loader2
 } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import { useTranslation } from 'react-i18next';
-import type { StaffPatient } from '@/hooks/useStaffDashboard';
+import { useClinicPatientSearch } from '@/hooks/useClinicPatientSearch';
 
 interface PatientListSectionProps {
-  patients: StaffPatient[];
-  onRefresh: () => void;
+  clinicId: string;
   canManagePatients: boolean;
 }
 
 export const PatientListSection = ({ 
-  patients, 
-  onRefresh, 
+  clinicId,
   canManagePatients 
 }: PatientListSectionProps) => {
   const { t } = useTranslation('dashboard');
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const filteredPatients = patients.filter(patient =>
-    patient.full_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    patient.email?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    patient.phone?.includes(searchQuery)
-  );
+  const search = useClinicPatientSearch(clinicId, canManagePatients);
+  const filteredPatients = search.patients;
+  if (!search.allowed) return <p role="alert">{t('staff.patients.accessDenied')}</p>;
 
   return (
     <div className="space-y-6">
@@ -40,7 +33,7 @@ export const PatientListSection = ({
           <p className="text-muted-foreground">{t('staff.patients.subtitle', 'View and manage patient information')}</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={onRefresh}>
+          <Button variant="outline" size="sm" onClick={() => void search.refetch()} disabled={search.waiting}>
             <RefreshCw className="w-4 h-4 mr-2" />
             {t('staff.patients.refresh', 'Refresh')}
           </Button>
@@ -54,14 +47,19 @@ export const PatientListSection = ({
       </div>
 
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
         <Input
           placeholder={t('staff.patients.searchPlaceholder', 'Search patients...')}
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          className="pl-10"
+          aria-label={t('staff.patients.searchPlaceholder')}
+          aria-describedby="patient-search-privacy"
+          maxLength={100}
+          autoComplete="off"
+          value={search.input}
+          onChange={(e) => search.setInput(e.target.value)}
+          className="ps-10"
         />
       </div>
+      <p id="patient-search-privacy" className="text-sm text-muted-foreground">{t('staff.patients.searchPrivacy')}</p>
 
       <Card>
         <CardHeader>
@@ -70,12 +68,16 @@ export const PatientListSection = ({
             {t('staff.patients.directory', 'Patient Directory')} ({filteredPatients.length})
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          {filteredPatients.length === 0 ? (
+        <CardContent aria-busy={search.waiting}>
+          {search.waiting ? (
+            <p role="status" className="flex items-center gap-2 py-8 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />{t('staff.patients.searching')}</p>
+          ) : search.error ? (
+            <div role="alert" className="py-8"><p>{t('staff.patients.searchError')}</p><Button variant="outline" onClick={() => void search.refetch()}>{t('staff.patients.refresh')}</Button></div>
+          ) : filteredPatients.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
               <Users className="w-12 h-12 mx-auto mb-2 opacity-50" />
               <p>
-                {searchQuery 
+                {search.input
                   ? t('staff.patients.noMatch', 'No patients match your search') 
                   : t('staff.patients.noPatients', 'No patients found')}
               </p>
@@ -84,13 +86,13 @@ export const PatientListSection = ({
             <div className="space-y-3">
               {filteredPatients.map((patient) => (
                 <div 
-                  key={patient.id}
-                  className="flex items-center justify-between p-4 bg-muted/50 rounded-lg hover:bg-muted/70 transition-colors cursor-pointer"
+                  key={`${patient.source}-${patient.id}`}
+                  className="flex items-center justify-between gap-3 p-4 bg-muted/50 rounded-lg"
                 >
                   <div className="flex items-center gap-4">
                     <Avatar className="h-12 w-12">
                       <AvatarFallback className="bg-primary/10 text-primary">
-                        {patient.full_name.charAt(0)}
+                        {patient.full_name?.charAt(0)}
                       </AvatarFallback>
                     </Avatar>
                     <div>
@@ -122,12 +124,16 @@ export const PatientListSection = ({
                     <Badge variant="outline" className="capitalize">
                       {patient.status}
                     </Badge>
-                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
                   </div>
                 </div>
               ))}
             </div>
           )}
+          <div className="flex items-center justify-between mt-4">
+            <Button variant="outline" onClick={search.previous} disabled={search.page === 0 || search.waiting}>{t('staff.patients.previous')}</Button>
+            <span className="text-sm text-muted-foreground">{t('staff.patients.page', { page: search.page + 1 })}</span>
+            <Button variant="outline" onClick={search.next} disabled={!search.hasMore || search.waiting || !!search.error}>{t('staff.patients.next')}</Button>
+          </div>
         </CardContent>
       </Card>
     </div>

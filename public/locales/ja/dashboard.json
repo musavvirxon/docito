@@ -2430,11 +2430,18 @@
       "subtitle": "View and manage patient information",
       "refresh": "Refresh",
       "addPatient": "Add Patient",
-      "searchPlaceholder": "Search patients...",
+      "searchPlaceholder": "氏名、メール、電話、記録IDで検索…",
       "directory": "Patient Directory",
       "noMatch": "No patients match your search",
       "noPatients": "No patients found",
-      "lastVisit": "Last visit"
+      "lastVisit": "Last visit",
+      "searchPrivacy": "このクリニックで閲覧が許可された記録のみ表示します。",
+      "searching": "検索中…",
+      "searchError": "検索を利用できません。権限を確認するか、再試行してください。",
+      "accessDenied": "このクリニックの患者を検索する権限がありません。",
+      "previous": "前へ",
+      "next": "次へ",
+      "page": "{{page}}ページ"
     },
     "analytics": {
       "title": "Analytics",

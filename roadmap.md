@@ -1,5 +1,12 @@
 # Clinic admin i18n
 
+# Secure clinic patient search
+
+- [x] Add server-checked clinic search and protect the related patient-list service
+- [x] Replace recent-only filtering with paginated staff search and translations in eleven languages
+- [x] Verify server access checks and result bounds, three search-rule tests, and signed-out direct-link behavior
+- [ ] Verify the signed-in staff search interface — no authorized session is available for the external Supabase connection
+
 # Public browsing and booking security review
 
 - [x] Summarize the completed security scan without changing unrelated findings

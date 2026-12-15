@@ -2430,11 +2430,18 @@
       "subtitle": "View and manage patient information",
       "refresh": "Refresh",
       "addPatient": "Add Patient",
-      "searchPlaceholder": "Search patients...",
+      "searchPlaceholder": "Ad, e-posta, telefon veya kayıt kimliği ara…",
       "directory": "Patient Directory",
       "noMatch": "No patients match your search",
       "noPatients": "No patients found",
-      "lastVisit": "Last visit"
+      "lastVisit": "Last visit",
+      "searchPrivacy": "Yalnızca bu klinikte erişim izniniz olan kayıtlar gösterilir.",
+      "searching": "Aranıyor…",
+      "searchError": "Arama kullanılamıyor. İzinlerinizi kontrol edin veya tekrar deneyin.",
+      "accessDenied": "Bu kliniğin hastalarını arama izniniz yok.",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "page": "Sayfa {{page}}"
     },
     "analytics": {
       "title": "Analytics",
